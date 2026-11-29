@@ -73,5 +73,84 @@
       display: block;
       text-align: center;
       text-decoration: none;
-      background: #16a34
+      background: #16a34a;
+      color: #ffffff;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 15px;
+    }
+    .note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #64748b;
+      text-align: center;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">
+      <h1>صرافی هریوا</h1>
+      <p>Hariva Exchange — نرخ لحظه‌ای و ثبت سفارش سریع</p>
+    </div>
 
+    <div class="rates">
+      نرخ خرید تتر توسط ما: <strong>62 AFN</strong><br />
+      نرخ فروش تتر به شما: <strong>75 AFN</strong>
+    </div>
+
+    <label for="side">نوع معامله</label>
+    <select id="side" onchange="calculate()">
+      <option value="buy">خرید USDT (پرداخت افغانی)</option>
+      <option value="sell">فروش USDT (دریافت افغانی)</option>
+    </select>
+
+    <label for="amount">مقدار را وارد کنید</label>
+    <input id="amount" type="number" placeholder="مثلاً 100" oninput="calculate()" />
+
+    <div class="result" id="resultBox">نتیجه محاسبه اینجا نمایش داده می‌شود</div>
+
+    <a class="btn" id="waBtn" href="https://wa.me/93728893146" target="_blank">
+      ثبت سفارش در واتساپ
+    </a>
+
+    <div class="note">
+      پس از زدن دکمه، پیام سفارش شما آماده می‌شود و می‌توانید مستقیماً در واتساپ ارسال کنید.
+    </div>
+  </div>
+
+  <script>
+    const whatsappNumber = "93728893146";
+    const buyRate = 62;
+    const sellRate = 75;
+
+    function calculate() {
+      const side = document.getElementById("side").value;
+      const amount = parseFloat(document.getElementById("amount").value);
+      const box = document.getElementById("resultBox");
+      const btn = document.getElementById("waBtn");
+
+      if (!amount || amount <= 0) {
+        box.textContent = "نتیجه محاسبه اینجا نمایش داده می‌شود";
+        btn.href = `https://wa.me/${whatsappNumber}`;
+        return;
+      }
+
+      let text = "";
+      if (side === "buy") {
+        const usdt = (amount / sellRate).toFixed(2);
+        text = `با ${amount} افغانی حدود ${usdt} USDT دریافت می‌کنید`;
+      } else {
+        const afn = (amount * buyRate).toFixed(2);
+        text = `بابت ${amount} USDT حدود ${afn} افغانی دریافت می‌کنید`;
+      }
+
+      box.textContent = text;
+      const msg = encodeURIComponent(`سلام صرافی هریوا، درخواست ثبت سفارش دارم: ${text}`);
+      btn.href = `https://wa.me/${whatsappNumber}?text=${msg}`;
+    }
+  </script>
+</body>
+</html>
