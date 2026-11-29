@@ -5,151 +5,733 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>صرافی هریوا | Hariva Exchange</title>
   <style>
+    * { box-sizing: border-box; }
     body {
-      font-family: Tahoma, sans-serif;
-      background: #f3f6fa;
       margin: 0;
-      padding: 18px;
-      color: #1e293b;
+      font-family: Tahoma, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 16px;
+      line-height: 1.8;
+    }
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
     }
     .card {
-      max-width: 480px;
-      margin: auto;
       background: #ffffff;
+      border-radius: 16px;
       padding: 20px;
-      border-radius: 14px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.07);
-    }
-    .brand {
-      text-align: center;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
       margin-bottom: 16px;
     }
-    .brand h1 {
+    .hero {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+    .hero p {
       margin: 0;
-      font-size: 22px;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .btn-buy {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 11px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-sell {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 11px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .rates-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .rate-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .rate-box small {
+      display: block;
+      color: #64748b;
+      font-size: 12px;
+    }
+    .rate-box strong {
+      font-size: 18px;
       color: #0f172a;
     }
-    .brand p {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: #64748b;
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 18px;
+      text-align: center;
+      font-size: 11px;
     }
-    .rates {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      padding: 12px 14px;
+    .step-item {
+      padding: 8px 4px;
       border-radius: 10px;
-      margin-bottom: 16px;
-      line-height: 1.9;
-      font-size: 14px;
+      background: #f1f5f9;
+      color: #64748b;
+      font-weight: bold;
+    }
+    .step-item.active {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+    .step-item.done {
+      background: #dcfce7;
+      color: #166534;
     }
     label {
       display: block;
-      margin-bottom: 6px;
       font-weight: bold;
       font-size: 14px;
+      margin: 12px 0 6px;
     }
-    select, input {
+    input, select {
       width: 100%;
-      box-sizing: border-box;
-      padding: 11px;
-      margin-bottom: 14px;
-      border-radius: 9px;
+      padding: 11px 12px;
+      border-radius: 10px;
       border: 1px solid #cbd5e1;
       font-size: 15px;
       background: #fff;
     }
-    .result {
+    .info-box {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .addr-box {
+      background: #fffbeb;
+      border: 1px dashed #d97706;
+      border-radius: 11px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .addr-text {
+      direction: ltr;
+      text-align: left;
+      font-weight: bold;
+      word-break: break-all;
+      background: #fff;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #fde68a;
+      margin-top: 6px;
+      font-size: 13px;
+    }
+    .copy-btn {
+      margin-top: 8px;
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .nav-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .btn-primary {
+      flex: 1;
+      background: #0f172a;
+      color: #fff;
+      border: none;
       padding: 12px;
       border-radius: 10px;
-      margin-bottom: 14px;
       font-weight: bold;
       font-size: 14px;
-      min-height: 22px;
+      cursor: pointer;
     }
-    a.btn {
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #0f172a;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-wa {
       display: block;
+      width: 100%;
       text-align: center;
       text-decoration: none;
       background: #16a34a;
-      color: #ffffff;
-      padding: 12px;
-      border-radius: 10px;
+      color: #fff;
+      padding: 13px;
+      border-radius: 11px;
       font-weight: bold;
       font-size: 15px;
-    }
-    .note {
       margin-top: 14px;
-      font-size: 12px;
-      color: #64748b;
-      text-align: center;
-      line-height: 1.7;
     }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    .check-row input {
+      width: auto;
+      margin: 0;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .link-home {
+      background: none;
+      border: none;
+      color: #1d4ed8;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 13px;
+      padding: 0;
+    }
+    .footer-card {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 16px;
+      font-size: 13px;
+    }
+    .footer-card h3 {
+      margin: 0 0 6px;
+      color: #ffffff;
+      font-size: 16px;
+    }
+    .footer-section {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+    .footer-section strong {
+      display: block;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .footer-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #e2e8f0;
+      text-decoration: none;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      word-break: break-all;
+    }
+    .footer-link:last-child {
+      border-bottom: none;
+    }
+    .copyright {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 12px;
+      margin-top: 14px;
+    }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="brand">
-      <h1>صرافی هریوا</h1>
-      <p>Hariva Exchange — نرخ لحظه‌ای و ثبت سفارش سریع</p>
+  <div class="container">
+    <!-- صفحه اول -->
+    <div id="homeView">
+      <div class="hero">
+        <div class="badge">صرافی هریوا • Hariva Exchange</div>
+        <h1>صرافی هریوا</h1>
+        <p>
+          هریوا، نخستین صرافی رمزارز در افغانستان با امنیت مطمئن، شفافیت، نرخ رقابتی و گامی بزرگ به‌سوی آزادی در دنیای مالی.
+        </p>
+        <div class="action-grid">
+          <button type="button" class="btn-buy" onclick="startFlow('buy')">خرید USDT</button>
+          <button type="button" class="btn-sell" onclick="startFlow('sell')">فروش USDT</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <strong>نرخ لحظه‌ای امروز (AFN)</strong>
+        <div class="rates-grid">
+          <div class="rate-box">
+            <small>خرید USDT توسط ما</small>
+            <strong>66 AFN</strong>
+          </div>
+          <div class="rate-box">
+            <small>فروش USDT به شما</small>
+            <strong>68 AFN</strong>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="rates">
-      نرخ خرید تتر توسط ما: <strong>66 AFN</strong><br />
-      نرخ فروش تتر به شما: <strong>68 AFN</strong>
+    <!-- نمای چندمرحله‌ای خرید / فروش -->
+    <div id="wizardView" class="card hidden">
+      <div class="top-bar">
+        <strong id="flowTitle">فرآیند خرید USDT</strong>
+        <button type="button" class="link-home" onclick="goHome()">← بازگشت به صفحه اول</button>
+      </div>
+
+      <div class="stepper" id="stepper"></div>
+      <div id="stepContent"></div>
+
+      <div class="nav-row">
+        <button type="button" class="btn-secondary" id="prevBtn" onclick="prevStep()">مرحله قبلی</button>
+        <button type="button" class="btn-primary" id="nextBtn" onclick="nextStep()">ادامه به مرحله بعد ←</button>
+      </div>
     </div>
 
-    <label for="side">نوع معامله</label>
-    <select id="side" onchange="calculate()">
-      <option value="buy">خرید USDT (پرداخت افغانی)</option>
-      <option value="sell">فروش USDT (دریافت افغانی)</option>
-    </select>
+    <!-- بخش پایین صفحه (Footer) -->
+    <footer class="footer-card">
+      <h3>صرافی هریوا — Hariva Exchange</h3>
+      <div>نخستین صرافی رمزارز در افغانستان • امن، شفاف و با نرخ رقابتی</div>
 
-    <label for="amount">مقدار را وارد کنید</label>
-    <input id="amount" type="number" placeholder="مثلاً 100" oninput="calculate()" />
+      <div class="footer-section">
+        <strong>پشتیبانی و ارتباط با ما</strong>
+        <a class="footer-link" href="https://wa.me/93728893146" target="_blank">
+          <span>واتساپ پشتیبانی</span>
+          <span>93728893146</span>
+        </a>
+        <a class="footer-link" href="mailto:hariwaexchange@outlook.com">
+          <span>ایمیل رسمی</span>
+          <span>hariwaexchange@outlook.com</span>
+        </a>
+      </div>
 
-    <div class="result" id="resultBox">نتیجه محاسبه اینجا نمایش داده می‌شود</div>
+      <div class="footer-section">
+        <strong>کانال و ارتباطات رسمی</strong>
+        <a class="footer-link" href="https://whatsapp.com/channel/0029Vb69OKI9Bb5xZvhWnW2l" target="_blank">
+          <span>کانال رسمی واتساپ</span>
+          <span>مشاهده کانال ↗</span>
+        </a>
+      </div>
 
-    <a class="btn" id="waBtn" href="https://wa.me/93728893146" target="_blank">
-      ثبت سفارش در واتساپ
-    </a>
-
-    <div class="note">
-      پس از زدن دکمه، پیام سفارش شما آماده می‌شود و می‌توانید مستقیماً در واتساپ ارسال کنید.
-    </div>
+      <div class="copyright">
+        © صرافی هریوا (Hariva Exchange) — تمامی حقوق محفوظ است.
+      </div>
+    </footer>
   </div>
 
   <script>
-    const whatsappNumber = "93728893146";
-    const buyRate = 66;
-    const sellRate = 68;
+    const WHATSAPP_NUMBER = "93728893146";
+    const BUY_RATE = 66;  // نرخ خرید تتر توسط هریوا
+    const SELL_RATE = 68; // نرخ فروش تتر به مشتری
 
-    function calculate() {
-      const side = document.getElementById("side").value;
-      const amount = parseFloat(document.getElementById("amount").value);
-      const box = document.getElementById("resultBox");
-      const btn = document.getElementById("waBtn");
+    const EXCHANGE_WALLETS = {
+      BEP20: "0x986688ea9d59edd8228e470af274012604281792",
+      BINANCE_ID: "1220993288"
+    };
 
-      if (!amount || amount <= 0) {
-        box.textContent = "نتیجه محاسبه اینجا نمایش داده می‌شود";
-        btn.href = `https://wa.me/${whatsappNumber}`;
-        return;
+    const BUY_PAYMENT_METHODS = {
+      hesabpay: {
+        title: "حساب‌پی (HesabPay)",
+        detail: "0728893146",
+        note: "مبلغ افغانی را به شماره حساب‌پی بالا واریز کنید و رسید را در واتساپ بفرستید."
+      },
+      binance_id: {
+        title: "انتقال از طریق Binance ID",
+        detail: "1220993288",
+        note: "در صورت پرداخت از طریق بایننس، از شناسه بالا استفاده نمایید."
       }
+    };
 
-      let text = "";
-      if (side === "buy") {
-        const usdt = (amount / sellRate).toFixed(2);
-        text = `با ${amount} افغانی حدود ${usdt} USDT دریافت می‌کنید`;
+    const AFGHANISTAN_PROVINCES = [
+      "کابل", "هرات", "بلخ", "قندهار", "ننگرهار", "کندز", "بدخشان", "بغلان",
+      "تخار", "غزنی", "هلمند", "فاریاب", "جوزجان", "سرپل", "سمنگان", "بادغیس",
+      "غور", "فراه", "نیمروز", "ارزگان", "زابل", "پکتیا", "پکتیکا", "خوست",
+      "لوگر", "وردک", "پروان", "کاپیسا", "پنجشیر", "لغمان", "کنر", "نورستان",
+      "بامیان", "دایکندی"
+    ];
+
+    let state = {
+      mode: "buy",
+      step: 1,
+      // خرید
+      buyInputType: "usdt",
+      buyAmount: 100,
+      buyNetwork: "BEP20",
+      buyWallet: "",
+      buyPayMethod: "hesabpay",
+      buyConfirmed: false,
+      // فروش
+      sellUsdt: 100,
+      sellPayoutMethod: "hesabpay", // 'hesabpay' یا 'hawala'
+      sellProvince: "کابل",
+      sellAccount: "",
+      sellOwnerName: "",
+      sellNetwork: "BEP20",
+      sellTxid: "",
+      sellConfirmed: false
+    };
+
+    function goHome() {
+      document.getElementById("wizardView").classList.add("hidden");
+      document.getElementById("homeView").classList.remove("hidden");
+    }
+
+    function startFlow(mode) {
+      state.mode = mode;
+      state.step = 1;
+      state.buyConfirmed = false;
+      state.sellConfirmed = false;
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("wizardView").classList.remove("hidden");
+      document.getElementById("flowTitle").textContent =
+        mode === "buy" ? "فرآیند خرید USDT" : "فرآیند فروش USDT";
+      render();
+    }
+
+    function getStepLabels() {
+      if (state.mode === "buy") {
+        return ["مبلغ خرید", "دریافت تتر", "پرداخت", "ثبت نهایی"];
+      }
+      return ["مبلغ فروش", "دریافت پول", "انتقال تتر", "ثبت نهایی"];
+    }
+
+    function renderStepper() {
+      const labels = getStepLabels();
+      const stepper = document.getElementById("stepper");
+      stepper.innerHTML = labels.map((lbl, idx) => {
+        const num = idx + 1;
+        let cls = "step-item";
+        if (num === state.step) cls += " active";
+        else if (num < state.step) cls += " done";
+        return `<div class="${cls}">${num}. ${lbl}</div>`;
+      }).join("");
+    }
+
+    function getBuyCalc() {
+      const amt = parseFloat(state.buyAmount) || 0;
+      if (state.buyInputType === "usdt") {
+        return {
+          usdt: amt,
+          afn: +(amt * SELL_RATE).toFixed(2)
+        };
+      }
+      return {
+        afn: amt,
+        usdt: +(amt / SELL_RATE).toFixed(2)
+      };
+    }
+
+    function getSellCalc() {
+      const usdt = parseFloat(state.sellUsdt) || 0;
+      return {
+        usdt,
+        afn: +(usdt * BUY_RATE).toFixed(2)
+      };
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text);
+      }
+    }
+
+    function render() {
+      renderStepper();
+      const container = document.getElementById("stepContent");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+
+      prevBtn.style.visibility = state.step === 1 ? "hidden" : "visible";
+      nextBtn.style.display = state.step === 4 ? "none" : "block";
+
+      if (state.mode === "buy") {
+        renderBuyStep(container);
       } else {
-        const afn = (amount * buyRate).toFixed(2);
-        text = `بابت ${amount} USDT حدود ${afn} افغانی دریافت می‌کنید`;
+        renderSellStep(container);
       }
+    }
 
-      box.textContent = text;
-      const msg = encodeURIComponent(`سلام صرافی هریوا، درخواست ثبت سفارش دارم: ${text}`);
-      btn.href = `https://wa.me/${whatsappNumber}?text=${msg}`;
+    function renderBuyStep(container) {
+      const calc = getBuyCalc();
+
+      if (state.step === 1) {
+        container.innerHTML = `
+          <h3>مرحله ۱ از ۴: مبلغ خرید را مشخص کنید</h3>
+          <label>نوع ورود مقدار</label>
+          <select onchange="state.buyInputType=this.value; render()">
+            <option value="usdt" ${state.buyInputType === "usdt" ? "selected" : ""}>بر اساس مقدار USDT</option>
+            <option value="afn" ${state.buyInputType === "afn" ? "selected" : ""}>بر اساس مبلغ افغانی (AFN)</option>
+          </select>
+
+          <label>${state.buyInputType === "usdt" ? "مقدار USDT مورد نظر" : "مبلغ پرداختی به افغانی (AFN)"}</label>
+          <input type="number" min="0" step="any" value="${state.buyAmount}" oninput="state.buyAmount=this.value; renderBuyLive()" />
+
+          <div class="info-box" id="buyLiveBox">
+            <div>مقدار تتر دریافتی: <strong>${calc.usdt} USDT</strong></div>
+            <div>مبلغ قابل پرداخت: <strong>${calc.afn.toLocaleString()} AFN</strong></div>
+            <div>نرخ این سفارش: <strong>${SELL_RATE} AFN</strong></div>
+          </div>
+        `;
+      } else if (state.step === 2) {
+        container.innerHTML = `
+          <h3>مرحله ۲ از ۴: مشخصات دریافت تتر</h3>
+          <label>انتخاب شبکه</label>
+          <select onchange="state.buyNetwork=this.value; render()">
+            <option value="BEP20" ${state.buyNetwork === "BEP20" ? "selected" : ""}>USDT BEP20</option>
+            <option value="BINANCE ID" ${state.buyNetwork === "BINANCE ID" ? "selected" : ""}>BINANCE ID</option>
+          </select>
+
+          <label>${state.buyNetwork === "BINANCE ID" ? "Binance ID شما" : "آدرس کیف‌پول شما (BEP20)"}</label>
+          <input type="text" value="${state.buyWallet}" placeholder="${state.buyNetwork === "BINANCE ID" ? "شناسه بایننس خود را وارد کنید" : "آدرس دریافت تتر روی شبکه BEP20"}" oninput="state.buyWallet=this.value" />
+
+          <div class="info-box">
+            لطفاً شبکه و آدرس/شناسه دریافت را با دقت بررسی کنید؛ ارسال به آدرس یا شبکه نادرست ممکن است قابل برگشت نباشد.
+          </div>
+        `;
+      } else if (state.step === 3) {
+        const pay = BUY_PAYMENT_METHODS[state.buyPayMethod];
+        container.innerHTML = `
+          <h3>مرحله ۳ از ۴: پرداخت مبلغ سفارش</h3>
+          <div class="info-box">
+            مبلغ قابل پرداخت: <strong>${calc.afn.toLocaleString()} AFN</strong>
+          </div>
+
+          <label>روش پرداخت</label>
+          <select onchange="state.buyPayMethod=this.value; render()">
+            <option value="hesabpay" ${state.buyPayMethod === "hesabpay" ? "selected" : ""}>حساب‌پی (HesabPay)</option>
+            <option value="binance_id" ${state.buyPayMethod === "binance_id" ? "selected" : ""}>Binance ID</option>
+          </select>
+
+          <div class="addr-box">
+            <div><strong>${pay.title}</strong></div>
+            <div>${pay.note}</div>
+            <div class="addr-text">${pay.detail}</div>
+            <button type="button" class="copy-btn" onclick="copyText('${pay.detail}')">کپی مشخصات</button>
+          </div>
+        `;
+      } else {
+        const pay = BUY_PAYMENT_METHODS[state.buyPayMethod];
+        const msg = encodeURIComponent(
+          `سلام صرافی هریوا، سفارش خرید USDT دارم:\n` +
+          `• مقدار تتر: ${calc.usdt} USDT\n` +
+          `• مبلغ قابل پرداخت: ${calc.afn.toLocaleString()} AFN (نرخ ${SELL_RATE})\n` +
+          `• شبکه دریافت: ${state.buyNetwork}\n` +
+          `• آدرس/شناسه دریافت: ${state.buyWallet || "ثبت نشده"}\n` +
+          `• روش پرداخت: ${pay.title} (${pay.detail})`
+        );
+
+        container.innerHTML = `
+          <h3>مرحله ۴ از ۴: ثبت نهایی سفارش خرید</h3>
+          <div class="summary-row"><span>مقدار خرید:</span><strong>${calc.usdt} USDT</strong></div>
+          <div class="summary-row"><span>مبلغ قابل پرداخت:</span><strong>${calc.afn.toLocaleString()} AFN</strong></div>
+          <div class="summary-row"><span>شبکه دریافت:</span><strong>${state.buyNetwork}</strong></div>
+          <div class="summary-row"><span>آدرس/شناسه شما:</span><strong>${state.buyWallet || "-"}</strong></div>
+          <div class="summary-row"><span>روش پرداخت:</span><strong>${pay.title}</strong></div>
+
+          <label class="check-row">
+            <input type="checkbox" ${state.buyConfirmed ? "checked" : ""} onchange="state.buyConfirmed=this.checked; render()" />
+            <span>اطلاعات را بررسی کردم و صحت آن را تأیید می‌کنم.</span>
+          </label>
+
+          <a class="btn-wa" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank">
+            ارسال سفارش خرید به واتساپ
+          </a>
+        `;
+      }
+    }
+
+    function renderBuyLive() {
+      const calc = getBuyCalc();
+      const box = document.getElementById("buyLiveBox");
+      if (box) {
+        box.innerHTML = `
+          <div>مقدار تتر دریافتی: <strong>${calc.usdt} USDT</strong></div>
+          <div>مبلغ قابل پرداخت: <strong>${calc.afn.toLocaleString()} AFN</strong></div>
+          <div>نرخ این سفارش: <strong>${SELL_RATE} AFN</strong></div>
+        `;
+      }
+    }
+
+    function renderSellStep(container) {
+      const calc = getSellCalc();
+
+      if (state.step === 1) {
+        container.innerHTML = `
+          <h3>مرحله ۱ از ۴: مقدار تتر برای فروش را مشخص کنید</h3>
+          <label>مقدار USDT</label>
+          <input type="number" min="0" step="any" value="${state.sellUsdt}" oninput="state.sellUsdt=this.value; renderSellLive()" />
+
+          <div class="info-box" id="sellLiveBox">
+            <div>مبلغ قابل دریافت: <strong>${calc.afn.toLocaleString()} AFN</strong></div>
+            <div>نرخ این سفارش: <strong>${BUY_RATE} AFN</strong></div>
+          </div>
+        `;
+      } else if (state.step === 2) {
+        const isHawala = state.sellPayoutMethod === "hawala";
+        const provinceOptions = AFGHANISTAN_PROVINCES.map(
+          p => `<option value="${p}" ${state.sellProvince === p ? "selected" : ""}>${p}</option>`
+        ).join("");
+
+        container.innerHTML = `
+          <h3>مرحله ۲ از ۴: مشخصات دریافت افغانی</h3>
+          <label>روش دریافت پول افغانی</label>
+          <select onchange="state.sellPayoutMethod=this.value; render()">
+            <option value="hesabpay" ${state.sellPayoutMethod === "hesabpay" ? "selected" : ""}>حساب‌پی (HesabPay)</option>
+            <option value="hawala" ${state.sellPayoutMethod === "hawala" ? "selected" : ""}>حواله</option>
+          </select>
+
+          ${isHawala ? `
+            <label>ولایت دریافت پول در افغانستان</label>
+            <select onchange="state.sellProvince=this.value">
+              ${provinceOptions}
+            </select>
+            <label>شماره تماس / مشخصات تحویل حواله</label>
+            <input type="text" value="${state.sellAccount}" placeholder="شماره تماس یا جزئیات حواله" oninput="state.sellAccount=this.value" />
+          ` : `
+            <label>شماره حساب‌پی شما</label>
+            <input type="text" value="${state.sellAccount}" placeholder="مثلاً 0728893146" oninput="state.sellAccount=this.value" />
+          `}
+
+          <label>نام صاحب حساب / گیرنده</label>
+          <input type="text" value="${state.sellOwnerName}" placeholder="نام کامل را وارد کنید" oninput="state.sellOwnerName=this.value" />
+        `;
+      } else if (state.step === 3) {
+        const isBinanceId = state.sellNetwork === "BINANCE_ID";
+        const addrLabel = isBinanceId ? "Binance ID صرافی هریوا" : "آدرس USDT صرافی هریوا — BEP20";
+        const walletVal = EXCHANGE_WALLETS[state.sellNetwork] || "";
+
+        container.innerHTML = `
+          <h3>مرحله ۳ از ۴: انتقال تتر به صرافی</h3>
+          <label>انتخاب شبکه / روش انتقال</label>
+          <select onchange="state.sellNetwork=this.value; render()">
+            <option value="BEP20" ${state.sellNetwork === "BEP20" ? "selected" : ""}>BEP20</option>
+            <option value="BINANCE_ID" ${state.sellNetwork === "BINANCE_ID" ? "selected" : ""}>BINANCE ID</option>
+          </select>
+
+          <div class="addr-box">
+            <div><strong>${addrLabel}</strong></div>
+            <div class="addr-text">${walletVal}</div>
+            <button type="button" class="copy-btn" onclick="copyText('${walletVal}')">کپی آدرس / شناسه</button>
+          </div>
+
+          <label>TXID / Transaction Hash (یا کد انتقال)</label>
+          <input type="text" value="${state.sellTxid}" placeholder="شناسه تراکنش خود را وارد کنید" oninput="state.sellTxid=this.value" />
+        `;
+      } else {
+        const payoutLabel = state.sellPayoutMethod === "hawala"
+          ? `حواله (ولایت ${state.sellProvince})`
+          : "حساب‌پی (HesabPay)";
+
+        const msg = encodeURIComponent(
+          `سلام صرافی هریوا، سفارش فروش USDT دارم:\n` +
+          `• مقدار فروش: ${calc.usdt} USDT\n` +
+          `• مبلغ قابل دریافت: ${calc.afn.toLocaleString()} AFN (نرخ ${BUY_RATE})\n` +
+          `• روش دریافت: ${payoutLabel}\n` +
+          `• شماره/مشخصات دریافت: ${state.sellAccount || "ثبت نشده"}\n` +
+          `• نام صاحب حساب/گیرنده: ${state.sellOwnerName || "ثبت نشده"}\n` +
+          `• شبکه انتقال: ${state.sellNetwork}\n` +
+          `• شناسه تراکنش (TXID): ${state.sellTxid || "ثبت نشده"}`
+        );
+
+        container.innerHTML = `
+          <h3>مرحله ۴ از ۴: ثبت نهایی سفارش فروش</h3>
+          <div class="summary-row"><span>مقدار فروش:</span><strong>${calc.usdt} USDT</strong></div>
+          <div class="summary-row"><span>مبلغ قابل دریافت:</span><strong>${calc.afn.toLocaleString()} AFN</strong></div>
+          <div class="summary-row"><span>روش دریافت:</span><strong>${payoutLabel}</strong></div>
+          <div class="summary-row"><span>شماره/مشخصات:</span><strong>${state.sellAccount || "-"}</strong></div>
+          <div class="summary-row"><span>نام صاحب حساب:</span><strong>${state.sellOwnerName || "-"}</strong></div>
+          <div class="summary-row"><span>شبکه انتقال:</span><strong>${state.sellNetwork}</strong></div>
+          <div class="summary-row"><span>شناسه تراکنش (TXID):</span><strong>${state.sellTxid || "-"}</strong></div>
+
+          <label class="check-row">
+            <input type="checkbox" ${state.sellConfirmed ? "checked" : ""} onchange="state.sellConfirmed=this.checked; render()" />
+            <span>اطلاعات را بررسی کردم و صحت آن را تأیید می‌کنم.</span>
+          </label>
+
+          <a class="btn-wa" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank">
+            ارسال سفارش فروش به واتساپ
+          </a>
+        `;
+      }
+    }
+
+    function renderSellLive() {
+      const calc = getSellCalc();
+      const box = document.getElementById("sellLiveBox");
+      if (box) {
+        box.innerHTML = `
+          <div>مبلغ قابل دریافت: <strong>${calc.afn.toLocaleString()} AFN</strong></div>
+          <div>نرخ این سفارش: <strong>${BUY_RATE} AFN</strong></div>
+        `;
+      }
+    }
+
+    function nextStep() {
+      if (state.step < 4) {
+        state.step += 1;
+        render();
+      }
+    }
+
+    function prevStep() {
+      if (state.step > 1) {
+        state.step -= 1;
+        render();
+      }
     }
   </script>
 </body>
