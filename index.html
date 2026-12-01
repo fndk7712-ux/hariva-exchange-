@@ -53,16 +53,16 @@
     .action-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 18px;
+      gap: 10px;
+      margin-top: 16px;
     }
     .btn-buy {
       background: #16a34a;
       color: #fff;
       border: none;
-      padding: 13px;
+      padding: 12px;
       border-radius: 11px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: bold;
       cursor: pointer;
     }
@@ -70,9 +70,20 @@
       background: #dc2626;
       color: #fff;
       border: none;
-      padding: 13px;
+      padding: 12px;
       border-radius: 11px;
-      font-size: 15px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-hawala {
+      grid-column: 1 / -1;
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 11px;
+      font-size: 14px;
       font-weight: bold;
       cursor: pointer;
     }
@@ -95,8 +106,11 @@
       font-size: 12px;
     }
     .rate-box strong {
-      font-size: 18px;
+      font-size: 15px;
       color: #0f172a;
+    }
+    .rate-box.full {
+      grid-column: 1 / -1;
     }
     .stepper {
       display: grid;
@@ -127,13 +141,23 @@
       font-size: 14px;
       margin: 12px 0 6px;
     }
-    input, select {
+    input, select, textarea {
       width: 100%;
       padding: 11px 12px;
       border-radius: 10px;
       border: 1px solid #cbd5e1;
       font-size: 15px;
       background: #fff;
+      font-family: Tahoma, sans-serif;
+    }
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
     .info-box {
       background: #f8fafc;
@@ -222,6 +246,16 @@
       margin-bottom: 8px;
       font-size: 13px;
     }
+    .tracking-box {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: bold;
+    }
     .check-row {
       display: flex;
       align-items: center;
@@ -306,27 +340,37 @@
           هریوا، نخستین صرافی رمزارز در افغانستان با امنیت مطمئن، شفافیت، نرخ رقابتی و گامی بزرگ به‌سوی آزادی در دنیای مالی.
         </p>
         <div class="action-grid">
-          <button type="button" class="btn-buy" onclick="startFlow('buy')">خرید USDT</button>
-          <button type="button" class="btn-sell" onclick="startFlow('sell')">فروش USDT</button>
+          <button type="button" class="btn-buy" onclick="startFlow('buy')">خرید USDT (افغانی)</button>
+          <button type="button" class="btn-sell" onclick="startFlow('sell')">فروش USDT (افغانی)</button>
+          <button type="button" class="btn-hawala" onclick="startFlow('try_hawala')">حواله لیر به افغانی</button>
         </div>
       </div>
 
       <div class="card">
-        <strong>نرخ لحظه‌ای امروز (AFN)</strong>
+        <strong>نرخ لحظه‌ای امروز</strong>
         <div class="rates-grid">
           <div class="rate-box">
-            <small>خرید USDT توسط ما</small>
+            <small>خرید USDT توسط ما (AFN)</small>
             <strong>66 AFN</strong>
           </div>
           <div class="rate-box">
-            <small>فروش USDT به شما</small>
+            <small>فروش USDT به شما (AFN)</small>
             <strong>68 AFN</strong>
+          </div>
+          <div class="rate-box full">
+            <small>حواله لیر به افغانی (به ازای ۱۰۰۰ لیر — پرچون / عمده)</small>
+            <strong>1280 / 1290 AFN</strong>
           </div>
         </div>
       </div>
+
+      <div class="card">
+        <strong>قیمت لحظه‌ای رمزارزها به افغانی (مقایسه دلار: 67.70 AFN)</strong>
+        <div class="rates-grid" id="cryptoPricesGrid"></div>
+      </div>
     </div>
 
-    <!-- نمای چندمرحله‌ای خرید / فروش -->
+    <!-- نمای چندمرحله‌ای -->
     <div id="wizardView" class="card hidden">
       <div class="top-bar">
         <strong id="flowTitle">فرآیند خرید USDT</strong>
@@ -375,8 +419,38 @@
 
   <script>
     const WHATSAPP_NUMBER = "93728893146";
-    const BUY_RATE = 66;  // نرخ خرید تتر توسط هریوا
-    const SELL_RATE = 68; // نرخ فروش تتر به مشتری
+    const BUY_RATE = 66;  // نرخ خرید تتر توسط هریوا (به افغانی)
+    const SELL_RATE = 68; // نرخ فروش تتر به مشتری (به افغانی)
+    const USD_TO_AFN_RATE = 67.70; // نرخ مقایسه دلار به افغانی
+
+    const CRYPTO_USD_PRICES = [
+      { label: "بیت‌کوین (BTC)", usd: 60479.86 },
+      { label: "اتریوم (ETH)", usd: 1709.02 },
+      { label: "سولانا (SOL)", usd: 73.55 },
+      { label: "ترون / TRC (TRX)", usd: 0.2902 }
+    ];
+
+    function formatAfnPrice(usdPrice) {
+      const afn = usdPrice * USD_TO_AFN_RATE;
+      if (afn >= 100) {
+        return `${Math.round(afn).toLocaleString()} AFN`;
+      }
+      return `${afn.toFixed(2)} AFN`;
+    }
+
+    function renderCryptoPrices() {
+      const grid = document.getElementById("cryptoPricesGrid");
+      if (!grid) return;
+      grid.innerHTML = CRYPTO_USD_PRICES.map(item => `
+        <div class="rate-box">
+          <small>${item.label}</small>
+          <strong>${formatAfnPrice(item.usd)}</strong>
+        </div>
+      `).join("");
+    }
+
+    const HAWALA_RETAIL_PER_1000 = 1280;    // حواله پرچون: ۱۰۰۰ لیر = ۱۲۸۰ افغانی
+    const HAWALA_WHOLESALE_PER_1000 = 1290; // حواله عمده (از ۱۰۰۰ لیر به بالا): ۱۰۰۰ لیر = ۱۲۹۰ افغانی
 
     const EXCHANGE_WALLETS = {
       BEP20: "0x986688ea9d59edd8228e470af274012604281792",
@@ -387,7 +461,7 @@
       hesabpay: {
         title: "حساب‌پی (HesabPay)",
         detail: "0728893146",
-        note: "مبلغ افغانی را به شماره حساب‌پی بالا واریز کنید و رسید را در واتساپ بفرستید."
+        note: "مبلغ افغانی را به شماره حساب‌پی بالا واریز کنید و ساعت و تاریخ واریزی را همراه رسید در واتساپ بفرستید."
       },
       binance_id: {
         title: "انتقال از طریق Binance ID",
@@ -396,343 +470,49 @@
       }
     };
 
-    const AFGHANISTAN_PROVINCES = [
-      "کابل", "هرات", "بلخ", "قندهار", "ننگرهار", "کندز", "بدخشان", "بغلان",
-      "تخار", "غزنی", "هلمند", "فاریاب", "جوزجان", "سرپل", "سمنگان", "بادغیس",
-      "غور", "فراه", "نیمروز", "ارزگان", "زابل", "پکتیا", "پکتیکا", "خوست",
-      "لوگر", "وردک", "پروان", "کاپیسا", "پنجشیر", "لغمان", "کنر", "نورستان",
-      "بامیان", "دایکندی"
-    ];
+    const HAWALA_ADDRESSES = [
+      "ولسوالی قریه قورچی دوکان ملا قادر (مرکز فاریاب میمنه)",
+      "دفتر امام صاحب مارکیت تجارتی ابوبکر ابراهیمی منزل تهکوی اطاق نمبر ۱۸ صرافی خدمات پولی عبدالمجید ۰۷۹۶۴۶۷۷۱۸ (امام صاحب)",
+      "رستاق مارکیت البدر دوکان ۳۰۵ نجیب الله سردار (رستاق)",
+      "اندخوی کابل بانک سرای صرافان دوکان (۴) مسول امید الله رحیمی شماره تلفن ۰۷۷۰۰۰۵۶۳۷ (اندخوی)",
+      "هلمند عادل مارکیت منزل اول دوکان ۶۹ نماینده گی نوی مولا علی (مرکز هلمند لشکرگاه)",
+      "کاپیسا بازار ده بابا علی سرک گلدان روبروی مسجد دوکان نمبر «۱۱۳» شماره تلفن ۰۷۶۵۷۰۱۳۳۲ صرافی بارکزی (مرکز کاپیسا)",
+      "تخار تالقان مارکیت برادران منزل دوم دوکان ۱۰۰ صرافی افغان دیجیتال (مرکز تخار تالقان)",
+      "دشت قلعه مارکیت آیخانم منزل دوم دوکان نمبر ۱۳ مسعول علی دولتیار شماره تلفن ۰۷۰۰۰۲۰۳۹۹ (دشت قلعه)",
+      "ولسوالی فرخار خوراکه فروشی کریم الله سیرزاده روبروی شفاخانه فرخار پهلوی دوانه داکتر اسرائیل شماره تلفن ۰۷۰۵۶۱۰۲۷۵ (فرخار)",
+      "ورسج شهر خانقاه مارکیت سید قیام الدین صرافی فیض الرحمن رحمانی نمبر دوکان ۳ شماره تلفن ۰۷۷۸۸۰۰۸۲۸ (ورسج)",
+      "هرات شهر نو مارکیت صرافان خراسان زمین منزل مثبت دوم دوکان نمبر ۳۵ صرافی پسران حاجی محمد آصف شماره تماس ۰۷۹۹۱۳۰۱۸۰ (مرکز هرات)",
+      "بگرام جوار دروازه میدان هوای بگرام سرک فامیل ها دوکان دوم صرافی عالمی ۰۷۳۰۴۸۳۰۰۰ (بگرام)",
+      "فاریاب ولسوالی پشتون کوت بازار امام صاحب دوکان نصر الله یولداش (پشتون کوت)",
+      "قیصار برنج مندوی ثنا والله صراف (قیصار)",
+      "کابل سرای شهزاده منزل دوم دوکان نمبر ۳۱۸ شماره تماس ۰۷۲۸۰۲۰۴۰۴ ۰۷۹۷۸۷۸۸۸۹ (کابل مرکز)",
+      "قریه قلعه خواجه دوکان استاد حاجی محمد امانی (مرکز فاریاب میمنه) نمبر تماس امیرمحمد مرادی ۰۷۸۵۵۵۵۷۹۴",
+      "ولسوالی بهارک - بدخشان صرافی حاجی عزیز (بهارک)",
+      "تخار ولسوالی بهارک مقابل قمندانی صرافی نوید الله منصوری ۰۷۰۴۷۱۹۵۸۲ (بهارک)",
+      "ولسوالی فرخار دوکان کریم الله واحدی زیر خیاطی ها (فرخار)",
+      "ولسوالی جرم - بدخشان صرافی قاری جاوید (جرم)",
+      "پلخمری هوفیار مارکیت منزل اول دوکان نمبر ۲ صرافی حمید الله شیرزاد (بغلان مرکزی)",
+      "بازار سید خیل مجتمع دوکتوران بارز در ملتون شماره تماس ۰۷۷۵۳۴۴۳۰۸ (مرکز پروان)",
+      "کابل دشتی برچی بهار سراب منزل اول دوکان ۳۳ صرافی نوی برادران نوری (کابل مرکز)",
+      "جلال آباد صرافی کته خیل مارکیت غلام الله منزل دوم دوکان نمبر ۱۵۱ (جلریز)",
+      "نیلی دایکندی مارکیت حاجی قربان منزل دوم دوکان ...۱۵... صرافی کاروان برادران جعفری (مرکز دایکندی)",
+      "قریه دره جوزه نزدیک مکتب پسرانه صرافی سید محب‌الله خان (مرکز فاریاب میمنه) نمبر تماس امیرمحمد مرادی ۰۷۸۵۵۵۵۷۹۴",
+      "ولایت کنر شهر اسعدآباد اتفاق مارکیت دکان شماره ۷ (مرکز کنر اسد آباد)",
+      "بغلان صرافی عاشق الله رحیمی ادرس احمدی مارکیت منزل دوم دکان نمبر ۲۰۵-۲۰۶ شماره تماس ۰۷۰۰۲۲۳۲۲۲ ۰۷۸۴۸۹۰۹۰۲ (بغلان مرکزی)",
+      "بازار بامیان روبروی اسلامی بانک سابقه دوکان ...۵۹... صرافی حاجی سرور (مرکز بامیان)",
+      "فراه مارکیت صرافی کهنه منزل دوکان ۸۳/۸۴ صرافی عبدالسلام غنا شماره تلفن ۰۷۹۸۹۰۰۰۹۰ (مرکز فراه)",
+      "گردیز پکتیا نوی صرافی مارکیت بیرون B1 نمبر دوکان بهرام زوی طوطاخیل صرافی داکتر علیشاه صراف (مرکز پکتیا گردیز)",
+      "شرکت صرافی و خدمات پولی برادران کریمی آدرس غور صرافی ها منزل ۳ دوکان نمبر ۱۱ انجینر محمد نشان کریمی ۰۷۷۷۴۰۴۷۹۶ ۰۷۸۸۲۶۳۲۹۷ (مرکز غور چغچران)",
+      "لغمان روبروی مسجد جامع دوکان نمبر ۴۳۳ صرافی ذکر الله رحیمی شماره تماس (مرکز لغمان مهترلام)",
+      "ولسوالی ارگو - بدخشان صرافی صلاح‌الدین (ارگو)",
+      "دشت ارچی بندر خواجه غار صرافی محمد ولی (دشت ارچی)",
+      "خوست نوی صرافانو مارکیت X اول منزل ۱۱۱ نمبر دوکان حاجی بمبیلا صرافی (مرکز خوست)",
+      "لوگر سعادت مارکیت منزل دوم دوکان نمبر ۴۹ و ۵۰ (مرکز لوگر)",
+      "سرای شمالی بهزاد مارکیت دوکان «۱۹» خدمات پولی سیدی شماره تماس ۰۷۴۴۱۰۶۰۰۰ (کابل مرکز)",
+      "ولسوالی قریه دهمیران امیر محمد مرادی (مرکز فاریاب میمنه) نمبر تماس امیرمحمد مرادی ۰۷۸۵۵۵۵۷۹۴",
+      "خنجان سرک اندراب مقابل کلینیک نمایندگی صرافی امید فردا انجینر عبدالحسیب شماره تلفن ۰۷۷۰۸۸۱۷۵۵ (بغلان مرکزی)",
+      "پروان چاریکار گلغندی مارکیت منزل اول دوکان ...۳... صرافی امید مهین (مرکز پروان)",
+      "کندهار اتل مارکیت منزل چهارم دوکان ...۱۵۴... صرافی حاجی حکیم خلیلی (مرکز کندهار)",
+      "پروان چاریکار گلغندی مارکیت منزل اول دوکان نمبر ...۳... صرافی امید میهن (مرکز پروان)",
+      "غزنی خراسان مارکیت منزل ۲ مغازه ۲۰۸ هموطن (مرکز غ
 
-    let state = {
-      mode: "buy",
-      step: 1,
-      // خرید
-      buyInputType: "usdt",
-      buyAmount: 100,
-      buyNetwork: "BEP20",
-      buyWallet: "",
-      buyPayMethod: "hesabpay",
-      buyConfirmed: false,
-      // فروش
-      sellUsdt: 100,
-      sellPayoutMethod: "hesabpay", // 'hesabpay' یا 'hawala'
-      sellProvince: "کابل",
-      sellAccount: "",
-      sellOwnerName: "",
-      sellNetwork: "BEP20",
-      sellTxid: "",
-      sellConfirmed: false
-    };
-
-    function goHome() {
-      document.getElementById("wizardView").classList.add("hidden");
-      document.getElementById("homeView").classList.remove("hidden");
-    }
-
-    function startFlow(mode) {
-      state.mode = mode;
-      state.step = 1;
-      state.buyConfirmed = false;
-      state.sellConfirmed = false;
-      document.getElementById("homeView").classList.add("hidden");
-      document.getElementById("wizardView").classList.remove("hidden");
-      document.getElementById("flowTitle").textContent =
-        mode === "buy" ? "فرآیند خرید USDT" : "فرآیند فروش USDT";
-      render();
-    }
-
-    function getStepLabels() {
-      if (state.mode === "buy") {
-        return ["مبلغ خرید", "دریافت تتر", "پرداخت", "ثبت نهایی"];
-      }
-      return ["مبلغ فروش", "دریافت پول", "انتقال تتر", "ثبت نهایی"];
-    }
-
-    function renderStepper() {
-      const labels = getStepLabels();
-      const stepper = document.getElementById("stepper");
-      stepper.innerHTML = labels.map((lbl, idx) => {
-        const num = idx + 1;
-        let cls = "step-item";
-        if (num === state.step) cls += " active";
-        else if (num < state.step) cls += " done";
-        return `<div class="${cls}">${num}. ${lbl}</div>`;
-      }).join("");
-    }
-
-    function getBuyCalc() {
-      const amt = parseFloat(state.buyAmount) || 0;
-      if (state.buyInputType === "usdt") {
-        return {
-          usdt: amt,
-          afn: +(amt * SELL_RATE).toFixed(2)
-        };
-      }
-      return {
-        afn: amt,
-        usdt: +(amt / SELL_RATE).toFixed(2)
-      };
-    }
-
-    function getSellCalc() {
-      const usdt = parseFloat(state.sellUsdt) || 0;
-      return {
-        usdt,
-        afn: +(usdt * BUY_RATE).toFixed(2)
-      };
-    }
-
-    function copyText(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text);
-      }
-    }
-
-    function render() {
-      renderStepper();
-      const container = document.getElementById("stepContent");
-      const prevBtn = document.getElementById("prevBtn");
-      const nextBtn = document.getElementById("nextBtn");
-
-      prevBtn.style.visibility = state.step === 1 ? "hidden" : "visible";
-      nextBtn.style.display = state.step === 4 ? "none" : "block";
-
-      if (state.mode === "buy") {
-        renderBuyStep(container);
-      } else {
-        renderSellStep(container);
-      }
-    }
-
-    function renderBuyStep(container) {
-      const calc = getBuyCalc();
-
-      if (state.step === 1) {
-        container.innerHTML = `
-          <h3>مرحله ۱ از ۴: مبلغ خرید را مشخص کنید</h3>
-          <label>نوع ورود مقدار</label>
-          <select onchange="state.buyInputType=this.value; render()">
-            <option value="usdt" ${state.buyInputType === "usdt" ? "selected" : ""}>بر اساس مقدار USDT</option>
-            <option value="afn" ${state.buyInputType === "afn" ? "selected" : ""}>بر اساس مبلغ افغانی (AFN)</option>
-          </select>
-
-          <label>${state.buyInputType === "usdt" ? "مقدار USDT مورد نظر" : "مبلغ پرداختی به افغانی (AFN)"}</label>
-          <input type="number" min="0" step="any" value="${state.buyAmount}" oninput="state.buyAmount=this.value; renderBuyLive()" />
-
-          <div class="info-box" id="buyLiveBox">
-            <div>مقدار تتر دریافتی: <strong>${calc.usdt} USDT</strong></div>
-            <div>مبلغ قابل پرداخت: <strong>${calc.afn.toLocaleString()} AFN</strong></div>
-            <div>نرخ این سفارش: <strong>${SELL_RATE} AFN</strong></div>
-          </div>
-        `;
-      } else if (state.step === 2) {
-        container.innerHTML = `
-          <h3>مرحله ۲ از ۴: مشخصات دریافت تتر</h3>
-          <label>انتخاب شبکه</label>
-          <select onchange="state.buyNetwork=this.value; render()">
-            <option value="BEP20" ${state.buyNetwork === "BEP20" ? "selected" : ""}>USDT BEP20</option>
-            <option value="BINANCE ID" ${state.buyNetwork === "BINANCE ID" ? "selected" : ""}>BINANCE ID</option>
-          </select>
-
-          <label>${state.buyNetwork === "BINANCE ID" ? "Binance ID شما" : "آدرس کیف‌پول شما (BEP20)"}</label>
-          <input type="text" value="${state.buyWallet}" placeholder="${state.buyNetwork === "BINANCE ID" ? "شناسه بایننس خود را وارد کنید" : "آدرس دریافت تتر روی شبکه BEP20"}" oninput="state.buyWallet=this.value" />
-
-          <div class="info-box">
-            لطفاً شبکه و آدرس/شناسه دریافت را با دقت بررسی کنید؛ ارسال به آدرس یا شبکه نادرست ممکن است قابل برگشت نباشد.
-          </div>
-        `;
-      } else if (state.step === 3) {
-        const pay = BUY_PAYMENT_METHODS[state.buyPayMethod];
-        container.innerHTML = `
-          <h3>مرحله ۳ از ۴: پرداخت مبلغ سفارش</h3>
-          <div class="info-box">
-            مبلغ قابل پرداخت: <strong>${calc.afn.toLocaleString()} AFN</strong>
-          </div>
-
-          <label>روش پرداخت</label>
-          <select onchange="state.buyPayMethod=this.value; render()">
-            <option value="hesabpay" ${state.buyPayMethod === "hesabpay" ? "selected" : ""}>حساب‌پی (HesabPay)</option>
-            <option value="binance_id" ${state.buyPayMethod === "binance_id" ? "selected" : ""}>Binance ID</option>
-          </select>
-
-          <div class="addr-box">
-            <div><strong>${pay.title}</strong></div>
-            <div>${pay.note}</div>
-            <div class="addr-text">${pay.detail}</div>
-            <button type="button" class="copy-btn" onclick="copyText('${pay.detail}')">کپی مشخصات</button>
-          </div>
-        `;
-      } else {
-        const pay = BUY_PAYMENT_METHODS[state.buyPayMethod];
-        const msg = encodeURIComponent(
-          `سلام صرافی هریوا، سفارش خرید USDT دارم:\n` +
-          `• مقدار تتر: ${calc.usdt} USDT\n` +
-          `• مبلغ قابل پرداخت: ${calc.afn.toLocaleString()} AFN (نرخ ${SELL_RATE})\n` +
-          `• شبکه دریافت: ${state.buyNetwork}\n` +
-          `• آدرس/شناسه دریافت: ${state.buyWallet || "ثبت نشده"}\n` +
-          `• روش پرداخت: ${pay.title} (${pay.detail})`
-        );
-
-        container.innerHTML = `
-          <h3>مرحله ۴ از ۴: ثبت نهایی سفارش خرید</h3>
-          <div class="summary-row"><span>مقدار خرید:</span><strong>${calc.usdt} USDT</strong></div>
-          <div class="summary-row"><span>مبلغ قابل پرداخت:</span><strong>${calc.afn.toLocaleString()} AFN</strong></div>
-          <div class="summary-row"><span>شبکه دریافت:</span><strong>${state.buyNetwork}</strong></div>
-          <div class="summary-row"><span>آدرس/شناسه شما:</span><strong>${state.buyWallet || "-"}</strong></div>
-          <div class="summary-row"><span>روش پرداخت:</span><strong>${pay.title}</strong></div>
-
-          <label class="check-row">
-            <input type="checkbox" ${state.buyConfirmed ? "checked" : ""} onchange="state.buyConfirmed=this.checked; render()" />
-            <span>اطلاعات را بررسی کردم و صحت آن را تأیید می‌کنم.</span>
-          </label>
-
-          <a class="btn-wa" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank">
-            ارسال سفارش خرید به واتساپ
-          </a>
-        `;
-      }
-    }
-
-    function renderBuyLive() {
-      const calc = getBuyCalc();
-      const box = document.getElementById("buyLiveBox");
-      if (box) {
-        box.innerHTML = `
-          <div>مقدار تتر دریافتی: <strong>${calc.usdt} USDT</strong></div>
-          <div>مبلغ قابل پرداخت: <strong>${calc.afn.toLocaleString()} AFN</strong></div>
-          <div>نرخ این سفارش: <strong>${SELL_RATE} AFN</strong></div>
-        `;
-      }
-    }
-
-    function renderSellStep(container) {
-      const calc = getSellCalc();
-
-      if (state.step === 1) {
-        container.innerHTML = `
-          <h3>مرحله ۱ از ۴: مقدار تتر برای فروش را مشخص کنید</h3>
-          <label>مقدار USDT</label>
-          <input type="number" min="0" step="any" value="${state.sellUsdt}" oninput="state.sellUsdt=this.value; renderSellLive()" />
-
-          <div class="info-box" id="sellLiveBox">
-            <div>مبلغ قابل دریافت: <strong>${calc.afn.toLocaleString()} AFN</strong></div>
-            <div>نرخ این سفارش: <strong>${BUY_RATE} AFN</strong></div>
-          </div>
-        `;
-      } else if (state.step === 2) {
-        const isHawala = state.sellPayoutMethod === "hawala";
-        const provinceOptions = AFGHANISTAN_PROVINCES.map(
-          p => `<option value="${p}" ${state.sellProvince === p ? "selected" : ""}>${p}</option>`
-        ).join("");
-
-        container.innerHTML = `
-          <h3>مرحله ۲ از ۴: مشخصات دریافت افغانی</h3>
-          <label>روش دریافت پول افغانی</label>
-          <select onchange="state.sellPayoutMethod=this.value; render()">
-            <option value="hesabpay" ${state.sellPayoutMethod === "hesabpay" ? "selected" : ""}>حساب‌پی (HesabPay)</option>
-            <option value="hawala" ${state.sellPayoutMethod === "hawala" ? "selected" : ""}>حواله</option>
-          </select>
-
-          ${isHawala ? `
-            <label>ولایت دریافت پول در افغانستان</label>
-            <select onchange="state.sellProvince=this.value">
-              ${provinceOptions}
-            </select>
-            <label>شماره تماس / مشخصات تحویل حواله</label>
-            <input type="text" value="${state.sellAccount}" placeholder="شماره تماس یا جزئیات حواله" oninput="state.sellAccount=this.value" />
-          ` : `
-            <label>شماره حساب‌پی شما</label>
-            <input type="text" value="${state.sellAccount}" placeholder="مثلاً 0728893146" oninput="state.sellAccount=this.value" />
-          `}
-
-          <label>نام صاحب حساب / گیرنده</label>
-          <input type="text" value="${state.sellOwnerName}" placeholder="نام کامل را وارد کنید" oninput="state.sellOwnerName=this.value" />
-        `;
-      } else if (state.step === 3) {
-        const isBinanceId = state.sellNetwork === "BINANCE_ID";
-        const addrLabel = isBinanceId ? "Binance ID صرافی هریوا" : "آدرس USDT صرافی هریوا — BEP20";
-        const walletVal = EXCHANGE_WALLETS[state.sellNetwork] || "";
-
-        container.innerHTML = `
-          <h3>مرحله ۳ از ۴: انتقال تتر به صرافی</h3>
-          <label>انتخاب شبکه / روش انتقال</label>
-          <select onchange="state.sellNetwork=this.value; render()">
-            <option value="BEP20" ${state.sellNetwork === "BEP20" ? "selected" : ""}>BEP20</option>
-            <option value="BINANCE_ID" ${state.sellNetwork === "BINANCE_ID" ? "selected" : ""}>BINANCE ID</option>
-          </select>
-
-          <div class="addr-box">
-            <div><strong>${addrLabel}</strong></div>
-            <div class="addr-text">${walletVal}</div>
-            <button type="button" class="copy-btn" onclick="copyText('${walletVal}')">کپی آدرس / شناسه</button>
-          </div>
-
-          <label>TXID / Transaction Hash (یا کد انتقال)</label>
-          <input type="text" value="${state.sellTxid}" placeholder="شناسه تراکنش خود را وارد کنید" oninput="state.sellTxid=this.value" />
-        `;
-      } else {
-        const payoutLabel = state.sellPayoutMethod === "hawala"
-          ? `حواله (ولایت ${state.sellProvince})`
-          : "حساب‌پی (HesabPay)";
-
-        const msg = encodeURIComponent(
-          `سلام صرافی هریوا، سفارش فروش USDT دارم:\n` +
-          `• مقدار فروش: ${calc.usdt} USDT\n` +
-          `• مبلغ قابل دریافت: ${calc.afn.toLocaleString()} AFN (نرخ ${BUY_RATE})\n` +
-          `• روش دریافت: ${payoutLabel}\n` +
-          `• شماره/مشخصات دریافت: ${state.sellAccount || "ثبت نشده"}\n` +
-          `• نام صاحب حساب/گیرنده: ${state.sellOwnerName || "ثبت نشده"}\n` +
-          `• شبکه انتقال: ${state.sellNetwork}\n` +
-          `• شناسه تراکنش (TXID): ${state.sellTxid || "ثبت نشده"}`
-        );
-
-        container.innerHTML = `
-          <h3>مرحله ۴ از ۴: ثبت نهایی سفارش فروش</h3>
-          <div class="summary-row"><span>مقدار فروش:</span><strong>${calc.usdt} USDT</strong></div>
-          <div class="summary-row"><span>مبلغ قابل دریافت:</span><strong>${calc.afn.toLocaleString()} AFN</strong></div>
-          <div class="summary-row"><span>روش دریافت:</span><strong>${payoutLabel}</strong></div>
-          <div class="summary-row"><span>شماره/مشخصات:</span><strong>${state.sellAccount || "-"}</strong></div>
-          <div class="summary-row"><span>نام صاحب حساب:</span><strong>${state.sellOwnerName || "-"}</strong></div>
-          <div class="summary-row"><span>شبکه انتقال:</span><strong>${state.sellNetwork}</strong></div>
-          <div class="summary-row"><span>شناسه تراکنش (TXID):</span><strong>${state.sellTxid || "-"}</strong></div>
-
-          <label class="check-row">
-            <input type="checkbox" ${state.sellConfirmed ? "checked" : ""} onchange="state.sellConfirmed=this.checked; render()" />
-            <span>اطلاعات را بررسی کردم و صحت آن را تأیید می‌کنم.</span>
-          </label>
-
-          <a class="btn-wa" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank">
-            ارسال سفارش فروش به واتساپ
-          </a>
-        `;
-      }
-    }
-
-    function renderSellLive() {
-      const calc = getSellCalc();
-      const box = document.getElementById("sellLiveBox");
-      if (box) {
-        box.innerHTML = `
-          <div>مبلغ قابل دریافت: <strong>${calc.afn.toLocaleString()} AFN</strong></div>
-          <div>نرخ این سفارش: <strong>${BUY_RATE} AFN</strong></div>
-        `;
-      }
-    }
-
-    function nextStep() {
-      if (state.step < 4) {
-        state.step += 1;
-        render();
-      }
-    }
-
-    function prevStep() {
-      if (state.step > 1) {
-        state.step -= 1;
-        render();
-      }
-    }
-  </script>
-</body>
-</html>
