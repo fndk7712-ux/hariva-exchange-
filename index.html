@@ -369,7 +369,6 @@
         <div class="rates-grid" id="cryptoPricesGrid"></div>
       </div>
     </div>
-
     <!-- نمای چندمرحله‌ای -->
     <div id="wizardView" class="card hidden">
       <div class="top-bar">
@@ -416,7 +415,6 @@
       </div>
     </footer>
   </div>
-
   <script>
     const WHATSAPP_NUMBER = "93728893146";
     const BUY_RATE = 66;  // نرخ خرید تتر توسط هریوا (به افغانی)
@@ -514,5 +512,494 @@
       "پروان چاریکار گلغندی مارکیت منزل اول دوکان ...۳... صرافی امید مهین (مرکز پروان)",
       "کندهار اتل مارکیت منزل چهارم دوکان ...۱۵۴... صرافی حاجی حکیم خلیلی (مرکز کندهار)",
       "پروان چاریکار گلغندی مارکیت منزل اول دوکان نمبر ...۳... صرافی امید میهن (مرکز پروان)",
-      "غزنی خراسان مارکیت منزل ۲ مغازه ۲۰۸ هموطن (مرکز غ
+      "غزنی خراسان مارکیت منزل ۲ مغازه ۲۰۸ هموطن (مرکز غزنی)",
+      "کلفگان روبرو هوتل تاج محل فروشگاه خاندسمال صرافی بشیر احمد خلیلی شماره تلفن ۰۷۴۸۸۱۲۸۲۸ (کلفگان)",
+      "اشکمش رسته چپل فروشى صرافی ملا محمد خان رحیمی (اشکمش)",
+      "خان آباد مارکیت برنج بازار سابقه دوکان نمبر ۳ صرافی نجیب (خان آباد)"
+    ];
+    let state = {
+      mode: "buy", // 'buy' | 'sell' | 'try_hawala'
+      step: 1,
+      trackingCode: "",
+      // خرید USDT با افغانی
+      buyInputType: "usdt",
+      buyAmount: 100,
+      buyNetwork: "BEP20",
+      buyWallet: "",
+      buyPayMethod: "hesabpay",
+      buyDepositTime: "",
+      buyDepositDate: "",
+      buyConfirmed: false,
+      // فروش USDT به افغانی
+      sellUsdt: 100,
+      sellPayoutMethod: "hesabpay",
+      sellHawalaAddress: HAWALA_ADDRESSES[0],
+      sellAccount: "",
+      sellOwnerName: "",
+      sellNetwork: "BEP20",
+      sellTxid: "",
+      sellConfirmed: false,
+      // حواله لیر به افغانی
+      hawalaTryAmount: 1000,
+      hawalaAddress: HAWALA_ADDRESSES[0],
+      hawalaReceiverName: "",
+      hawalaReceiverPhone: "",
+      hawalaConfirmed: false
+    };
 
+    function createTrackingCode() {
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      const timePart = Date.now().toString().slice(-4);
+      return `HRV-${timePart}${rand}`;
+    }
+
+    function goHome() {
+      document.getElementById("wizardView").classList.add("hidden");
+      document.getElementById("homeView").classList.remove("hidden");
+      renderCryptoPrices();
+    }
+
+    function startFlow(mode) {
+      state.mode = mode;
+      state.step = 1;
+      state.trackingCode = createTrackingCode();
+      state.buyConfirmed = false;
+      state.sellConfirmed = false;
+      state.hawalaConfirmed = false;
+
+      const titles = {
+        buy: "فرآیند خرید USDT (افغانی)",
+        sell: "فرآیند فروش USDT (افغانی)",
+        try_hawala: "فرآیند حواله لیر به افغانی"
+      };
+
+      document.getElementById("wizardView").classList.remove("hidden");
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("flowTitle").textContent = titles[mode] || "فرآیند صرافی هریوا";
+      render();
+    }
+
+    function getStepLabels() {
+      if (state.mode === "buy") {
+        return ["مبلغ خرید", "دریافت تتر", "پرداخت", "ثبت نهایی"];
+      }
+      if (state.mode === "sell") {
+        return ["مبلغ فروش", "دریافت پول", "انتقال تتر", "ثبت نهایی"];
+      }
+      return ["مقدار لیر", "آدرس تحویل", "مشخصات گیرنده", "ثبت نهایی"];
+    }
+
+    function renderStepper() {
+      const labels = getStepLabels();
+      const stepper = document.getElementById("stepper");
+      stepper.innerHTML = labels.map((lbl, idx) => {
+        const num = idx + 1;
+        let cls = "step-item";
+        if (num === state.step) cls += " active";
+        else if (num < state.step) cls += " done";
+        return `<div class="${cls}">${num}. ${lbl}</div>`;
+      }).join("");
+    }
+
+    function getBuyCalc() {
+      const amt = parseFloat(state.buyAmount) || 0;
+      if (state.buyInputType === "usdt") {
+        return { usdt: amt, afn: +(amt * SELL_RATE).toFixed(2) };
+      }
+      return { afn: amt, usdt: +(amt / SELL_RATE).toFixed(2) };
+    }
+
+    function getSellCalc() {
+      const usdt = parseFloat(state.sellUsdt) || 0;
+      return { usdt, afn: +(usdt * BUY_RATE).toFixed(2) };
+    }
+
+    function getHawalaCalc() {
+      const tryAmt = parseFloat(state.hawalaTryAmount) || 0;
+      const isWholesale = tryAmt >= 1000;
+      const per1000 = isWholesale ? HAWALA_WHOLESALE_PER_1000 : HAWALA_RETAIL_PER_1000;
+      const tierLabel = isWholesale
+        ? `عمده (${HAWALA_WHOLESALE_PER_1000} افغانی / ۱۰۰۰ لیر)`
+        : `پرچون (${HAWALA_RETAIL_PER_1000} افغانی / ۱۰۰۰ لیر)`;
+      const totalAfn = Math.round((tryAmt / 1000) * per1000);
+      return { tryAmt, isWholesale, per1000, tierLabel, totalAfn };
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text);
+      }
+    }
+
+    function buildAddressOptions(selectedVal) {
+      const hasMatch = HAWALA_ADDRESSES.includes(selectedVal);
+      const opts = HAWALA_ADDRESSES.map(
+        addr => `<option value="${addr}" ${selectedVal === addr ? "selected" : ""}>${addr}</option>`
+      ).join("");
+      const customOpt = `<option value="__custom__" ${!hasMatch ? "selected" : ""}>سایر آدرس‌ها (وارد کردن دستی)</option>`;
+      return opts + customOpt;
+    }
+
+    function render() {
+      renderStepper();
+      const container = document.getElementById("stepContent");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+
+      prevBtn.style.visibility = state.step === 1 ? "hidden" : "visible";
+      nextBtn.style.display = state.step === 4 ? "none" : "block";
+
+      if (state.mode === "buy") {
+        renderBuyStep(container);
+      } else if (state.mode === "sell") {
+        renderSellStep(container);
+      } else {
+        renderHawalaStep(container);
+      }
+    }
+
+    function renderBuyStep(container) {
+      const calc = getBuyCalc();
+
+      if (state.step === 1) {
+        container.innerHTML = `
+          <h3>مرحله ۱ از ۴: مبلغ خرید را مشخص کنید</h3>
+          <label>نوع ورود مقدار</label>
+          <select onchange="state.buyInputType=this.value; render()">
+            <option value="usdt" ${state.buyInputType === "usdt" ? "selected" : ""}>بر اساس مقدار USDT</option>
+            <option value="afn" ${state.buyInputType === "afn" ? "selected" : ""}>بر اساس مبلغ افغانی (AFN)</option>
+          </select>
+
+          <label>${state.buyInputType === "usdt" ? "مقدار USDT مورد نظر" : "مبلغ پرداختی به افغانی (AFN)"}</label>
+          <input type="number" min="0" step="any" value="${state.buyAmount}" oninput="state.buyAmount=this.value; renderBuyLive()" />
+
+          <div class="info-box" id="buyLiveBox">
+            <div>مقدار تتر دریافتی: <strong>${calc.usdt} USDT</strong></div>
+            <div>مبلغ قابل پرداخت: <strong>${calc.afn.toLocaleString()} AFN</strong></div>
+            <div>نرخ این سفارش: <strong>${SELL_RATE} AFN</strong></div>
+          </div>
+        `;
+      } else if (state.step === 2) {
+        container.innerHTML = `
+          <h3>مرحله ۲ از ۴: مشخصات دریافت تتر</h3>
+          <label>انتخاب شبکه</label>
+          <select onchange="state.buyNetwork=this.value; render()">
+            <option value="BEP20" ${state.buyNetwork === "BEP20" ? "selected" : ""}>USDT BEP20</option>
+            <option value="BINANCE ID" ${state.buyNetwork === "BINANCE ID" ? "selected" : ""}>BINANCE ID</option>
+          </select>
+
+          <label>${state.buyNetwork === "BINANCE ID" ? "Binance ID شما" : "آدرس کیف‌پول شما (BEP20)"}</label>
+          <input type="text" value="${state.buyWallet}" placeholder="${state.buyNetwork === "BINANCE ID" ? "شناسه بایننس خود را وارد کنید" : "آدرس دریافت تتر روی شبکه BEP20"}" oninput="state.buyWallet=this.value" />
+
+          <div class="info-box">
+            لطفاً شبکه و آدرس/شناسه دریافت را با دقت بررسی کنید؛ ارسال به آدرس یا شبکه نادرست ممکن است قابل برگشت نباشد.
+          </div>
+        `;
+      } else if (state.step === 3) {
+        const pay = BUY_PAYMENT_METHODS[state.buyPayMethod];
+        const isHesabPay = state.buyPayMethod === "hesabpay";
+
+        container.innerHTML = `
+          <h3>مرحله ۳ از ۴: پرداخت مبلغ سفارش</h3>
+          <div class="info-box">
+            مبلغ قابل پرداخت: <strong>${calc.afn.toLocaleString()} AFN</strong>
+          </div>
+
+          <label>روش پرداخت</label>
+          <select onchange="state.buyPayMethod=this.value; render()">
+            <option value="hesabpay" ${isHesabPay ? "selected" : ""}>حساب‌پی (HesabPay)</option>
+            <option value="binance_id" ${!isHesabPay ? "selected" : ""}>Binance ID</option>
+          </select>
+
+          <div class="addr-box">
+            <div><strong>${pay.title}</strong></div>
+            <div>${pay.note}</div>
+            <div class="addr-text">${pay.detail}</div>
+            <button type="button" class="copy-btn" onclick="copyText('${pay.detail}')">کپی مشخصات</button>
+          </div>
+
+          ${isHesabPay ? `
+            <div class="two-col">
+              <div>
+                <label>ساعت واریزی</label>
+                <input type="time" value="${state.buyDepositTime}" oninput="state.buyDepositTime=this.value" />
+              </div>
+              <div>
+                <label>تاریخ واریزی</label>
+                <input type="date" value="${state.buyDepositDate}" oninput="state.buyDepositDate=this.value" />
+              </div>
+            </div>
+          ` : ""}
+        `;
+      } else {
+        const pay = BUY_PAYMENT_METHODS[state.buyPayMethod];
+        const depositInfo = state.buyPayMethod === "hesabpay"
+          ? `\n• ساعت واریزی: ${state.buyDepositTime || "ثبت نشده"}\n• تاریخ واریزی: ${state.buyDepositDate || "ثبت نشده"}`
+          : "";
+
+        const msg = encodeURIComponent(
+          `سلام صرافی هریوا، سفارش خرید USDT دارم:\n` +
+          `• کد پیگیری: ${state.trackingCode}\n` +
+          `• مقدار تتر: ${calc.usdt} USDT\n` +
+          `• مبلغ قابل پرداخت: ${calc.afn.toLocaleString()} AFN (نرخ ${SELL_RATE})\n` +
+          `• شبکه دریافت: ${state.buyNetwork}\n` +
+          `• آدرس/شناسه دریافت: ${state.buyWallet || "ثبت نشده"}\n` +
+          `• روش پرداخت: ${pay.title} (${pay.detail})` +
+          depositInfo
+        );
+
+        container.innerHTML = `
+          <h3>مرحله ۴ از ۴: ثبت نهایی سفارش خرید</h3>
+          <div class="tracking-box">شماره پیگیری سفارش: ${state.trackingCode}</div>
+          <div class="summary-row"><span>مقدار خرید:</span><strong>${calc.usdt} USDT</strong></div>
+          <div class="summary-row"><span>مبلغ قابل پرداخت:</span><strong>${calc.afn.toLocaleString()} AFN</strong></div>
+          <div class="summary-row"><span>شبکه دریافت:</span><strong>${state.buyNetwork}</strong></div>
+          <div class="summary-row"><span>آدرس/شناسه شما:</span><strong>${state.buyWallet || "-"}</strong></div>
+          <div class="summary-row"><span>روش پرداخت:</span><strong>${pay.title}</strong></div>
+          ${state.buyPayMethod === "hesabpay" ? `
+            <div class="summary-row"><span>ساعت واریزی:</span><strong>${state.buyDepositTime || "-"}</strong></div>
+            <div class="summary-row"><span>تاریخ واریزی:</span><strong>${state.buyDepositDate || "-"}</strong></div>
+          ` : ""}
+
+          <label class="check-row">
+            <input type="checkbox" ${state.buyConfirmed ? "checked" : ""} onchange="state.buyConfirmed=this.checked; render()" />
+            <span>اطلاعات را بررسی کردم و صحت آن را تأیید می‌کنم.</span>
+          </label>
+
+          <a class="btn-wa" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank">
+            ارسال سفارش خرید به واتساپ
+          </a>
+        `;
+      }
+    }
+
+    function renderBuyLive() {
+      const calc = getBuyCalc();
+      const box = document.getElementById("buyLiveBox");
+      if (box) {
+        box.innerHTML = `
+          <div>مقدار تتر دریافتی: <strong>${calc.usdt} USDT</strong></div>
+          <div>مبلغ قابل پرداخت: <strong>${calc.afn.toLocaleString()} AFN</strong></div>
+          <div>نرخ این سفارش: <strong>${SELL_RATE} AFN</strong></div>
+        `;
+      }
+    }
+
+    function renderSellStep(container) {
+      const calc = getSellCalc();
+
+      if (state.step === 1) {
+        container.innerHTML = `
+          <h3>مرحله ۱ از ۴: مقدار تتر برای فروش را مشخص کنید</h3>
+          <label>مقدار USDT</label>
+          <input type="number" min="0" step="any" value="${state.sellUsdt}" oninput="state.sellUsdt=this.value; renderSellLive()" />
+
+          <div class="info-box" id="sellLiveBox">
+            <div>مبلغ قابل دریافت: <strong>${calc.afn.toLocaleString()} AFN</strong></div>
+            <div>نرخ این سفارش: <strong>${BUY_RATE} AFN</strong></div>
+          </div>
+        `;
+      } else if (state.step === 2) {
+        const isHawala = state.sellPayoutMethod === "hawala";
+
+        container.innerHTML = `
+          <h3>مرحله ۲ از ۴: مشخصات دریافت افغانی</h3>
+          <label>روش دریافت پول افغانی</label>
+          <select onchange="state.sellPayoutMethod=this.value; render()">
+            <option value="hesabpay" ${state.sellPayoutMethod === "hesabpay" ? "selected" : ""}>حساب‌پی (HesabPay)</option>
+            <option value="hawala" ${state.sellPayoutMethod === "hawala" ? "selected" : ""}>حواله</option>
+          </select>
+
+          ${isHawala ? `
+            <label>انتخاب آدرس نمایندگی حواله</label>
+            <select onchange="state.sellHawalaAddress = (this.value === '__custom__' ? '' : this.value); render()">
+              ${buildAddressOptions(state.sellHawalaAddress)}
+            </select>
+            <label>آدرس دقیق تحویل حواله</label>
+            <textarea placeholder="آدرس را از لیست انتخاب کنید یا به‌صورت دستی بنویسید" oninput="state.sellHawalaAddress=this.value">${state.sellHawalaAddress}</textarea>
+            <label>شماره تماس / مشخصات تحویل حواله</label>
+            <input type="text" value="${state.sellAccount}" placeholder="شماره تماس یا جزئیات حواله" oninput="state.sellAccount=this.value" />
+          ` : `
+            <label>شماره حساب‌پی شما</label>
+            <input type="text" value="${state.sellAccount}" placeholder="مثلاً 0728893146" oninput="state.sellAccount=this.value" />
+          `}
+
+          <label>نام صاحب حساب / گیرنده</label>
+          <input type="text" value="${state.sellOwnerName}" placeholder="نام کامل را وارد کنید" oninput="state.sellOwnerName=this.value" />
+        `;
+      } else if (state.step === 3) {
+        const isBinanceId = state.sellNetwork === "BINANCE_ID";
+        const addrLabel = isBinanceId ? "Binance ID صرافی هریوا" : "آدرس USDT صرافی هریوا — BEP20";
+        const walletVal = EXCHANGE_WALLETS[state.sellNetwork] || "";
+
+        container.innerHTML = `
+          <h3>مرحله ۳ از ۴: انتقال تتر به صرافی</h3>
+          <label>انتخاب شبکه / روش انتقال</label>
+          <select onchange="state.sellNetwork=this.value; render()">
+            <option value="BEP20" ${state.sellNetwork === "BEP20" ? "selected" : ""}>BEP20</option>
+            <option value="BINANCE ID" ${state.sellNetwork === "BINANCE ID" ? "selected" : ""}>BINANCE ID</option>
+          </select>
+
+          <div class="addr-box">
+            <div><strong>${addrLabel}</strong></div>
+            <div class="addr-text">${walletVal}</div>
+            <button type="button" class="copy-btn" onclick="copyText('${walletVal}')">کپی آدرس / شناسه</button>
+          </div>
+
+          <label>TXID / Transaction Hash (یا کد انتقال)</label>
+          <input type="text" value="${state.sellTxid}" placeholder="شناسه تراکنش خود را وارد کنید" oninput="state.sellTxid=this.value" />
+        `;
+      } else {
+        const payoutLabel = state.sellPayoutMethod === "hawala"
+          ? `حواله — آدرس: ${state.sellHawalaAddress || "ثبت نشده"}`
+          : "حساب‌پی (HesabPay)";
+
+        const msg = encodeURIComponent(
+          `سلام صرافی هریوا، سفارش فروش USDT دارم:\n` +
+          `• کد پیگیری: ${state.trackingCode}\n` +
+          `• مقدار فروش: ${calc.usdt} USDT\n` +
+          `• مبلغ قابل دریافت: ${calc.afn.toLocaleString()} AFN (نرخ ${BUY_RATE})\n` +
+          `• روش دریافت: ${payoutLabel}\n` +
+          `• شماره/مشخصات دریافت: ${state.sellAccount || "ثبت نشده"}\n` +
+          `• نام صاحب حساب/گیرنده: ${state.sellOwnerName || "ثبت نشده"}\n` +
+          `• شبکه انتقال: ${state.sellNetwork}\n` +
+          `• شناسه تراکنش (TXID): ${state.sellTxid || "ثبت نشده"}`
+        );
+
+        container.innerHTML = `
+          <h3>مرحله ۴ از ۴: ثبت نهایی سفارش فروش</h3>
+          <div class="tracking-box">شماره پیگیری سفارش: ${state.trackingCode}</div>
+          <div class="summary-row"><span>مقدار فروش:</span><strong>${calc.usdt} USDT</strong></div>
+          <div class="summary-row"><span>مبلغ قابل دریافت:</span><strong>${calc.afn.toLocaleString()} AFN</strong></div>
+          <div class="summary-row"><span>روش دریافت:</span><strong>${state.sellPayoutMethod === "hawala" ? "حواله" : "حساب‌پی (HesabPay)"}</strong></div>
+          ${state.sellPayoutMethod === "hawala" ? `
+            <div class="summary-row"><span>آدرس حواله:</span><strong>${state.sellHawalaAddress || "-"}</strong></div>
+          ` : ""}
+          <div class="summary-row"><span>شماره/مشخصات:</span><strong>${state.sellAccount || "-"}</strong></div>
+          <div class="summary-row"><span>نام صاحب حساب:</span><strong>${state.sellOwnerName || "-"}</strong></div>
+          <div class="summary-row"><span>شبکه انتقال:</span><strong>${state.sellNetwork}</strong></div>
+          <div class="summary-row"><span>شناسه تراکنش (TXID):</span><strong>${state.sellTxid || "-"}</strong></div>
+
+          <label class="check-row">
+            <input type="checkbox" ${state.sellConfirmed ? "checked" : ""} onchange="state.sellConfirmed=this.checked; render()" />
+            <span>اطلاعات را بررسی کردم و صحت آن را تأیید می‌کنم.</span>
+          </label>
+
+          <a class="btn-wa" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank">
+            ارسال سفارش فروش به واتساپ
+          </a>
+        `;
+      }
+    }
+
+    function renderSellLive() {
+      const calc = getSellCalc();
+      const box = document.getElementById("sellLiveBox");
+      if (box) {
+        box.innerHTML = `
+          <div>مبلغ قابل دریافت: <strong>${calc.afn.toLocaleString()} AFN</strong></div>
+          <div>نرخ این سفارش: <strong>${BUY_RATE} AFN</strong></div>
+        `;
+      }
+    }
+
+    function renderHawalaStep(container) {
+      const calc = getHawalaCalc();
+
+      if (state.step === 1) {
+        container.innerHTML = `
+          <h3>مرحله ۱ از ۴: مقدار حواله لیر به افغانی</h3>
+          <label>مقدار حواله به لیر (TRY)</label>
+          <input type="number" min="0" step="any" value="${state.hawalaTryAmount}" oninput="state.hawalaTryAmount=this.value; renderHawalaLive()" />
+
+          <div class="info-box" id="hawalaLiveBox">
+            <div>دسته نرخ: <strong>${calc.tierLabel}</strong></div>
+            <div>مبلغ قابل دریافت به افغانی: <strong>${calc.totalAfn.toLocaleString()} AFN</strong></div>
+          </div>
+        `;
+      } else if (state.step === 2) {
+        container.innerHTML = `
+          <h3>مرحله ۲ از ۴: آدرس کامل تحویل حواله</h3>
+          <label>انتخاب آدرس نمایندگی حواله</label>
+          <select onchange="state.hawalaAddress = (this.value === '__custom__' ? '' : this.value); render()">
+            ${buildAddressOptions(state.hawalaAddress)}
+          </select>
+          <label>آدرس دقیق مقصد / صرافی / شعبه</label>
+          <textarea placeholder="آدرس را از لیست انتخاب کنید یا به‌صورت دستی بنویسید" oninput="state.hawalaAddress=this.value">${state.hawalaAddress}</textarea>
+        `;
+      } else if (state.step === 3) {
+        container.innerHTML = `
+          <h3>مرحله ۳ از ۴: مشخصات گیرنده حواله</h3>
+          <label>نام مکمل گیرنده</label>
+          <input type="text" value="${state.hawalaReceiverName}" placeholder="نام و تخلص گیرنده را وارد کنید" oninput="state.hawalaReceiverName=this.value" />
+
+          <label>شماره تماس گیرنده</label>
+          <input type="text" value="${state.hawalaReceiverPhone}" placeholder="مثلاً 0700000000" oninput="state.hawalaReceiverPhone=this.value" />
+
+          <div class="addr-box">
+            <div><strong>دریافت شماره حساب لیر در واتساپ</strong></div>
+            <div>برای دریافت شماره حساب لیر جهت واریز حواله، پس از ثبت با واتساپ پشتیبانی (<strong>${WHATSAPP_NUMBER}</strong>) پیام دهید.</div>
+          </div>
+        `;
+      } else {
+        const msg = encodeURIComponent(
+          `سلام صرافی هریوا، درخواست حواله لیر به افغانی دارم:\n` +
+          `• کد پیگیری: ${state.trackingCode}\n` +
+          `• مقدار حواله: ${calc.tryAmt} TRY\n` +
+          `• نرخ: ${calc.tierLabel}\n` +
+          `• مبلغ به افغانی: ${calc.totalAfn.toLocaleString()} AFN\n` +
+          `• آدرس تحویل: ${state.hawalaAddress || "ثبت نشده"}\n` +
+          `• گیرنده: ${state.hawalaReceiverName || "ثبت نشده"} (${state.hawalaReceiverPhone || "ثبت نشده"})\n` +
+          `• لطفاً شماره حساب لیر را ارسال کنید.`
+        );
+
+        container.innerHTML = `
+          <h3>مرحله ۴ از ۴: ثبت نهایی حواله لیر به افغانی</h3>
+          <div class="tracking-box">شماره پیگیری حواله: ${state.trackingCode}</div>
+          <div class="summary-row"><span>مقدار لیر:</span><strong>${calc.tryAmt} TRY</strong></div>
+          <div class="summary-row"><span>نوع نرخ:</span><strong>${calc.tierLabel}</strong></div>
+          <div class="summary-row"><span>مبلغ به افغانی:</span><strong>${calc.totalAfn.toLocaleString()} AFN</strong></div>
+          <div class="summary-row"><span>آدرس تحویل:</span><strong>${state.hawalaAddress || "-"}</strong></div>
+          <div class="summary-row"><span>گیرنده:</span><strong>${state.hawalaReceiverName || "-"} (${state.hawalaReceiverPhone || "-"})</strong></div>
+
+          <label class="check-row">
+            <input type="checkbox" ${state.hawalaConfirmed ? "checked" : ""} onchange="state.hawalaConfirmed=this.checked; render()" />
+            <span>اطلاعات را بررسی کردم و برای دریافت شماره حساب لیر به واتساپ پیام می‌دهم.</span>
+          </label>
+
+          <a class="btn-wa" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}" target="_blank">
+            ارسال حواله به واتساپ و دریافت حساب لیر
+          </a>
+        `;
+      }
+    }
+
+    function renderHawalaLive() {
+      const calc = getHawalaCalc();
+      const box = document.getElementById("hawalaLiveBox");
+      if (box) {
+        box.innerHTML = `
+          <div>دسته نرخ: <strong>${calc.tierLabel}</strong></div>
+          <div>مبلغ قابل دریافت به افغانی: <strong>${calc.totalAfn.toLocaleString()} AFN</strong></div>
+        `;
+      }
+    }
+
+    function nextStep() {
+      if (state.step < 4) {
+        state.step += 1;
+        render();
+      }
+    }
+
+    function prevStep() {
+      if (state.step > 1) {
+        state.step -= 1;
+        render();
+      }
+    }
+
+    renderCryptoPrices();
+  </script>
+</body>
+</html>
