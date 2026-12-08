@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پنل مدیریت هریوا</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<style>
+:root{--bg:#f3f6f7;--c:#fff;--ink:#0f2a3d;--m:#5d7384;--l:#dbe4e9;--g:#1a9a73;--r:#d24545;--s:#e6f4ef}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1a24;--c:#12283a;--ink:#e8f0f5;--m:#8aa3b4;--l:#223c50;--g:#2cc496;--r:#ef6b6b;--s:#143a38;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.8 Vazirmatn,Tahoma,sans-serif}
+.w{max-width:860px;margin:0 auto;padding:0 12px}
+header{background:var(--c);border-bottom:1px solid var(--l)}header .w{display:flex;justify-content:space-between;align-items:center;height:56px}
+.lg{font-weight:800;font-size:18px}.lg b{color:var(--g)}
+.p{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:14px;margin:12px 0}
+label{display:block;font-size:13px;color:var(--m);margin:8px 0 3px}
+input,select{width:100%;border:1px solid var(--l);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;padding:9px 11px}
+.ltr{direction:ltr;text-align:left}
+button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:10px;padding:8px 12px;background:var(--g);color:#fff}
+button.o{background:none;color:var(--m);border:1px solid var(--l)}button.r{background:var(--r)}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>input{flex:1;min-width:90px}
+.m{color:var(--m);font-size:13px}.hide{display:none}
+.od{border:1px solid var(--l);border-radius:12px;padding:10px;margin-top:10px}.od b.s{color:var(--g)}
+.od div{word-break:break-word}
+#t{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92%;z-index:9}#t.s{opacity:1}
+</style></head><body>
+<header><div class="w"><div class="lg">پنل مدیریت <b>هریوا</b></div><button class="o hide" id="lo" onclick="logout()">خروج</button></div></header>
+<div class="w">
+<div class="p" id="auth"><b>ورود مدیر</b><label>ایمیل یا شماره تلفن</label><input id="em" class="ltr"><label>رمز عبور</label><input id="pw" type="password" class="ltr"><div style="margin-top:12px"><button onclick="login()">ورود</button></div></div>
+<div class="p hide" id="no">این حساب دسترسی مدیر ندارد.</div>
+<div id="app" class="hide">
+<div class="p"><div class="row"><b>سفارش‌ها</b><select id="fl" onchange="loadOrders()" style="width:auto"><option value="">همه</option><option value="pending">در انتظار</option><option value="paid">پول دریافت شد</option><option value="processing">در حال انجام</option><option value="completed">تکمیل شد</option><option value="rejected">رد شده</option></select></div><div id="ol"></div></div>
+<div class="p"><b>نرخ‌ها و تنظیمات</b><div id="sl"></div></div>
+<div class="p"><b>کاربران و موجودی</b><input id="us" placeholder="جستجوی ایمیل یا شماره" oninput="renderUsers()" style="margin:8px 0"><div id="ul"></div></div>
+</div></div><div id="t"></div>
+<script>
+const sb=supabase.createClient('https://rqbfitgdvmroslzhszur.supabase.co','sb_publishable_FMP9vGvJjZS1TtL1uGYdSA_XmdGiUyR');
+const $=i=>document.getElementById(i);
+const toEn=s=>String(s||'').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
+const fa=(n,d=2)=>Number(n||0).toLocaleString('fa-IR',{maximumFractionDigits:d});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(s){const t=$('t');t.textContent=s;t.classList.add('s');setTimeout(()=>t.classList.remove('s'),3200)}
+const ST={pending:'در انتظار',paid:'پول دریافت شد',processing:'در حال انجام',completed:'تکمیل شد',rejected:'رد شد'};
+const KD={buy_usdt:'خرید USDT',sell_usdt:'فروش USDT',hawala_lira:'حواله لیر',wallet_deposit:'شارژ کیف پول',wallet_withdraw:'برداشت'};
+const LB={usdt_buy_rate:'نرخ خرید تتر از مشتری',usdt_sell_rate:'نرخ فروش تتر به مشتری',hawala_rate_per_1000:'حواله هر ۱۰۰۰ لیر (افغانی)',usd_afn_rate:'نرخ دلار به افغانی',min_usdt:'حداقل USDT',max_usdt:'حداکثر USDT',min_afn:'حداقل مبلغ افغانی',rate_lock_minutes:'مدت قفل نرخ (دقیقه)',hesabpay:'شماره حساب‌پی',binance_id:'Binance ID',bep20_address:'آدرس BEP20',whatsapp:'شماره واتساپ',support_email:'ایمیل پشتیبانی',whatsapp_channel:'لینک کانال واتساپ'};
+function idToEmail(v){v=toEn(v).trim();if(v.includes('@'))return v;const d=v.replace(/\D/g,'');return d.length>=8?d+'@phone.hariwa-exchange.app':''}
+const showId=e=>String(e||'').replace('@phone.hariwa-exchange.app','');
+async function login(){const e=idToEmail($('em').value);if(!e)return toast('ایمیل یا شماره را درست وارد کنید.');const{error}=await sb.auth.signInWithPassword({email:e,password:$('pw').value});if(error)toast('ورود ناموفق.')}
+async function logout(){await sb.auth.signOut()}
+async function loadOrders(){
+let q=sb.from('orders').select('*,profiles(email),agents(province)').order('created_at',{ascending:false}).limit(100);if($('fl').value)q=q.eq('status',$('fl').value);
+const{data:o,error}=await q;if(error)return toast(error.message);
+$('ol').innerHTML=o.length?o.map(x=>{const fin=x.status=='completed'||x.status=='rejected';
+return '<div class="od"><div><b class="s" dir="ltr">'+esc(x.code)+'</b> • '+KD[x.kind]+' • <b>'+ST[x.status]+'</b></div>'+
+'<div>کاربر: <span dir="ltr">'+esc(showId(x.profiles&&x.profiles.email))+'</span></div>'+
+'<div>مبلغ: <b>'+fa(x.amount_afn)+'</b> افغانی'+(x.usdt_amount?' • '+fa(x.usdt_amount)+' USDT':'')+(x.try_amount?' • '+fa(x.try_amount)+' لیر':'')+' • '+(x.pay_mode=='wallet'?'کیف پول':'مستقیم')+'</div>'+
+(x.network?'<div>شبکه: '+esc(x.network)+'</div>':'')+(x.wallet?'<div>آدرس/حساب: <span dir="ltr">'+esc(x.wallet)+'</span></div>':'')+
+(x.txid?'<div>TXID: <span dir="ltr">'+esc(x.txid)+'</span></div>':'')+(x.pay_method?'<div>روش دریافت: '+esc(x.pay_method)+'</div>':'')+
+(x.agents?'<div>نمایندگی: '+esc(x.agents.province)+'</div>':'')+(x.receiver_name?'<div>گیرنده: '+esc(x.receiver_name)+' '+esc(x.receiver_phone||'')+'</div>':'')+
+(x.held_afn>0?'<div class="m">مبلغ بلوکه‌شده: '+fa(x.held_afn)+'</div>':'')+(x.admin_note?'<div class="m">یادداشت: '+esc(x.admin_note)+'</div>':'')+
+(x.receipt_path?'<div><button class="o" data-rc="'+esc(x.receipt_path)+'">مشاهده رسید</button></div>':'')+
+(fin?'':'<div class="row" style="margin-top:8px"><input id="n'+x.id+'" placeholder="یادداشت یا دلیل رد"><button data-id="'+x.id+'" data-s="paid">پول دریافت شد</button><button data-id="'+x.id+'" data-s="processing">در حال انجام</button><button data-id="'+x.id+'" data-s="completed">تکمیل</button><button class="r" data-id="'+x.id+'" data-s="rejected">رد</button></div>')+'</div>'}).join(''):'<p class="m">سفارشی نیست.</p>'}
+async function loadSettings(){const{data}=await sb.from('settings').select('key,value').order('key');
+$('sl').innerHTML=(data||[]).map(x=>'<label>'+(LB[x.key]||esc(x.key))+'</label><div class="row"><input class="ltr" id="s_'+esc(x.key)+'" value="'+esc(x.value)+'"><button data-k="'+esc(x.key)+'">ذخیره</button></div>').join('')}
+let U=[];
+async function loadUsers(){const{data}=await sb.from('profiles').select('id,email,balance_afn').order('created_at',{ascending:false}).limit(300);U=data||[];renderUsers()}
+function renderUsers(){const q=toEn($('us').value).trim().toLowerCase();
+$('ul').innerHTML=U.filter(u=>showId(u.email).toLowerCase().includes(q)).slice(0,50).map(u=>'<div class="od"><div><span dir="ltr">'+esc(showId(u.email))+'</span> • موجودی: <b>'+fa(u.balance_afn)+'</b></div><div class="row" style="margin-top:6px"><input class="ltr" id="d'+u.id+'" placeholder="+۱۰۰۰ یا -۵۰۰" inputmode="decimal"><input id="y'+u.id+'" placeholder="دلیل"><button data-u="'+u.id+'">اعمال</button></div></div>').join('')}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.s){const note=$('n'+b.dataset.id).value.trim();if(b.dataset.s=='rejected'&&!note)return toast('دلیل رد را بنویسید.');
+const{error}=await sb.rpc('admin_set_status',{p_order:+b.dataset.id,p_status:b.dataset.s,p_note:note||null});toast(error?error.message:'انجام شد.');loadOrders();loadUsers()}
+else if(b.dataset.rc){const{data,error}=await sb.storage.from('receipts').createSignedUrl(b.dataset.rc,300);if(error)return toast(error.message);window.open(data.signedUrl,'_blank')}
+else if(b.dataset.k){const{error}=await sb.from('settings').update({value:$('s_'+b.dataset.k).value.trim(),updated_at:new Date().toISOString()}).eq('key',b.dataset.k);toast(error?error.message:'ذخیره شد.')}
+else if(b.dataset.u){const d=parseFloat(toEn($('d'+b.dataset.u).value));if(!d)return toast('مقدار را وارد کنید.');const y=$('y'+b.dataset.u).value.trim();if(!y)return toast('دلیل را بنویسید.');
+const{error}=await sb.rpc('admin_adjust_balance',{p_user:b.dataset.u,p_delta:d,p_reason:y});toast(error?error.message:'موجودی تغییر کرد.');loadUsers()}});
+sb.auth.onAuthStateChange(async(_e,s)=>{const me=s&&s.user;$('auth').classList.toggle('hide',!!me);$('lo').classList.toggle('hide',!me);
+if(!me){$('app').classList.add('hide');$('no').classList.add('hide');return}
+const{data:p}=await sb.from('profiles').select('is_admin').eq('id',me.id).single();const ok=!!(p&&p.is_admin);
+$('app').classList.toggle('hide',!ok);$('no').classList.toggle('hide',ok);if(ok){loadOrders();loadSettings();loadUsers()}});
+</script></body></html>
