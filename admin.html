@@ -42,7 +42,8 @@ const KD={buy_usdt:'خرید USDT',sell_usdt:'فروش USDT',hawala_lira:'حوا
 const LB={usdt_buy_rate:'نرخ خرید تتر از مشتری',usdt_sell_rate:'نرخ فروش تتر به مشتری',hawala_rate_per_1000:'حواله هر ۱۰۰۰ لیر (افغانی)',usd_afn_rate:'نرخ دلار به افغانی',min_usdt:'حداقل USDT',max_usdt:'حداکثر USDT',min_afn:'حداقل مبلغ افغانی',rate_lock_minutes:'مدت قفل نرخ (دقیقه)',hesabpay:'شماره حساب‌پی',binance_id:'Binance ID',bep20_address:'آدرس BEP20',whatsapp:'شماره واتساپ',support_email:'ایمیل پشتیبانی',whatsapp_channel:'لینک کانال واتساپ'};
 function idToEmail(v){v=toEn(v).trim();if(v.includes('@'))return v;const d=v.replace(/\D/g,'');return d.length>=8?d+'@phone.hariwa-exchange.app':''}
 const showId=e=>String(e||'').replace('@phone.hariwa-exchange.app','');
-async function login(){const e=idToEmail($('em').value);if(!e)return toast('ایمیل یا شماره را درست وارد کنید.');const{error}=await sb.auth.signInWithPassword({email:e,password:$('pw').value});if(error)toast('ورود ناموفق.')}
+const authErr=e=>/confirm/i.test(e.message)?'ایمیل تأیید نشده است.':/invalid login/i.test(e.message)?'ایمیل/شماره یا رمز درست نیست.':'ورود ناموفق: '+e.message;
+async function login(){const e=idToEmail($('em').value);if(!e)return toast('ایمیل یا شماره را درست وارد کنید.');const{error}=await sb.auth.signInWithPassword({email:e,password:$('pw').value});if(error)toast(authErr(error))}
 async function logout(){await sb.auth.signOut()}
 async function loadOrders(){
 let q=sb.from('orders').select('*,profiles(email),agents(province)').order('created_at',{ascending:false}).limit(100);if($('fl').value)q=q.eq('status',$('fl').value);
@@ -70,8 +71,8 @@ else if(b.dataset.rc){const{data,error}=await sb.storage.from('receipts').create
 else if(b.dataset.k){const{error}=await sb.from('settings').update({value:$('s_'+b.dataset.k).value.trim(),updated_at:new Date().toISOString()}).eq('key',b.dataset.k);toast(error?error.message:'ذخیره شد.')}
 else if(b.dataset.u){const d=parseFloat(toEn($('d'+b.dataset.u).value));if(!d)return toast('مقدار را وارد کنید.');const y=$('y'+b.dataset.u).value.trim();if(!y)return toast('دلیل را بنویسید.');
 const{error}=await sb.rpc('admin_adjust_balance',{p_user:b.dataset.u,p_delta:d,p_reason:y});toast(error?error.message:'موجودی تغییر کرد.');loadUsers()}});
-sb.auth.onAuthStateChange(async(_e,s)=>{const me=s&&s.user;$('auth').classList.toggle('hide',!!me);$('lo').classList.toggle('hide',!me);
+sb.auth.onAuthStateChange((_e,s)=>{setTimeout(async()=>{const me=s&&s.user;$('auth').classList.toggle('hide',!!me);$('lo').classList.toggle('hide',!me);
 if(!me){$('app').classList.add('hide');$('no').classList.add('hide');return}
 const{data:p}=await sb.from('profiles').select('is_admin').eq('id',me.id).single();const ok=!!(p&&p.is_admin);
-$('app').classList.toggle('hide',!ok);$('no').classList.toggle('hide',ok);if(ok){loadOrders();loadSettings();loadUsers()}});
+$('app').classList.toggle('hide',!ok);$('no').classList.toggle('hide',ok);if(ok){loadOrders();loadSettings();loadUsers()}},0)});
 </script></body></html>
