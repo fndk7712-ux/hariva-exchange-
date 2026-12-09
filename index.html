@@ -45,7 +45,8 @@ const KD={buy_usdt:'خرید USDT',sell_usdt:'فروش USDT',hawala_lira:'حوا
 const ERR={insufficient_balance:'موجودی کافی نیست.',receipt_required:'عکس رسید را آپلود کنید.',txid_required:'کد تراکنش (TXID) را وارد کنید.',wallet_required:'شبکه و آدرس دریافت را وارد کنید.',amount_out_of_range:'مقدار خارج از حد مجاز است.',receiver_required:'مشخصات گیرنده و نمایندگی را کامل کنید.',payout_required:'اطلاعات دریافت پول را کامل کنید.',agent_required:'نمایندگی را انتخاب کنید.',invalid_amount:'مقدار نامعتبر است.',bad_receipt:'رسید نامعتبر است.',wallet_not_supported:'حواله با کیف پول ممکن نیست.'};
 function errMsg(e){const m=e.message||'';for(const k in ERR)if(m.includes(k))return ERR[k];if(m.includes('orders_txid_unique'))return 'این کد تراکنش قبلاً ثبت شده است.';return 'خطا: '+m}
 function idToEmail(v){v=toEn(v).trim();if(v.includes('@'))return v;const d=v.replace(/\D/g,'');return d.length>=8?d+'@phone.hariwa-exchange.app':''}
-async function login(){const e=idToEmail($('em').value);if(!e)return toast('ایمیل یا شماره تلفن را درست وارد کنید.');const{error}=await sb.auth.signInWithPassword({email:e,password:$('pw').value});if(error)toast('ورود ناموفق: اطلاعات درست نیست.')}
+const authErr=e=>/confirm/i.test(e.message)?'ایمیل تأیید نشده است.':/invalid login/i.test(e.message)?'ایمیل/شماره یا رمز درست نیست.':'ورود ناموفق: '+e.message;
+async function login(){const e=idToEmail($('em').value);if(!e)return toast('ایمیل یا شماره تلفن را درست وارد کنید.');const{error}=await sb.auth.signInWithPassword({email:e,password:$('pw').value});if(error)toast(authErr(error))}
 async function signup(){const e=idToEmail($('em').value);if(!e)return toast('ایمیل یا شماره تلفن را درست وارد کنید.');const{data,error}=await sb.auth.signUp({email:e,password:$('pw').value});if(error)return toast('ثبت‌نام ناموفق: '+error.message);toast(data.session?'ثبت‌نام شد.':'ثبت‌نام انجام شد؛ ورود بزنید.')}
 async function logout(){await sb.auth.signOut()}
 
@@ -87,7 +88,7 @@ async function load(){
 const{data:p}=await sb.from('profiles').select('balance_afn').eq('id',me.id).single();$('bal').textContent=fa(p&&p.balance_afn)+' افغانی';
 const{data:o}=await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(50);
 $('ol').innerHTML=o&&o.length?'<table><tr><th>کد</th><th>نوع</th><th>افغانی</th><th>وضعیت</th></tr>'+o.map(x=>'<tr><td dir="ltr">'+esc(x.code)+'</td><td>'+KD[x.kind]+'</td><td>'+fa(x.amount_afn)+'</td><td>'+ST[x.status]+(x.admin_note?'<div class="m">'+esc(x.admin_note)+'</div>':'')+'</td></tr>').join('')+'</table>':'<p class="m">هنوز سفارشی ندارید.</p>'}
-sb.auth.onAuthStateChange(async(_e,s)=>{me=s&&s.user||null;$('auth').classList.toggle('hide',!!me);$('app').classList.toggle('hide',!me);$('lo').classList.toggle('hide',!me);
-await loadSettings();if(me){const{data}=await sb.from('agents').select('id,province,address').eq('active',true).order('province');agents=data||[];load();pick(kind)}});
+sb.auth.onAuthStateChange((_e,s)=>{setTimeout(async()=>{me=s&&s.user||null;$('auth').classList.toggle('hide',!!me);$('app').classList.toggle('hide',!me);$('lo').classList.toggle('hide',!me);
+await loadSettings();if(me){const{data}=await sb.from('agents').select('id,province,address').eq('active',true).order('province');agents=data||[];load();pick(kind)}},0)});
 loadSettings();
 </script></body></html>
