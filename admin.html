@@ -1,40 +1,99 @@
-<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>مدیریت آیکون‌ها | هریوا</title>
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>صرافی هریوا | Hariwa Exchange</title>
+<meta name="claude:search" content="صفحه اصلی صرافی هریوا برای خرید و فروش تتر و حواله افغانستان. کارت‌های نرخ، موجودی کیف پول، میانبرها، جدول نرخ ارزها و منوی پایین. شبیه اپ‌های صرافی دیجیتال با تم سرمه‌ای و سبز.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <style>
-:root{--bg:#f3f6f7;--c:#fff;--ink:#0f2a3d;--m:#5d7384;--l:#dbe4e9;--g:#1a9a73;--r:#d24545;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root{--bg:#0c1a24;--c:#12283a;--ink:#e8f0f5;--m:#8aa3b4;--l:#223c50;color-scheme:dark}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.8 Vazirmatn,Tahoma,sans-serif}
-.w{max-width:600px;margin:0 auto;padding:12px}.p{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:14px;margin:10px 0}
-input{width:100%;border:1px solid var(--l);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;padding:9px;margin:4px 0;direction:ltr}
-button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:8px 12px;background:var(--g);color:#fff;cursor:pointer}button.o{background:none;color:var(--m);border:1px solid var(--l)}
-.it{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--l);padding:8px 0}.it:last-child{border:0}
-.pv{width:52px;height:52px;border:1px dashed var(--l);border-radius:10px;display:grid;place-items:center;overflow:hidden;font-size:11px;color:var(--m)}.pv img{width:100%;height:100%;object-fit:contain}
-.it label{flex:1}.hide{display:none}.m{color:var(--m);font-size:13px}
-#t{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s}#t.s{opacity:1}
-</style></head><body><div class="w">
-<div class="p"><b>مدیریت آیکون‌ها و تصاویر سایت</b><div class="m">برای هر مورد یک عکس انتخاب کنید (ترجیحاً PNG شفاف). عکس بلافاصله در صفحه اصلی دیده می‌شود.</div></div>
-<div class="p" id="auth"><input id="em" placeholder="ایمیل یا شماره مدیر"><input id="pw" type="password" placeholder="رمز عبور"><button onclick="login()">ورود</button></div>
-<div class="p hide" id="no">این حساب دسترسی مدیر ندارد.</div>
-<div class="p hide" id="app"></div></div><div id="t"></div>
+:root{--bg:#07142a;--bg2:#0d2a52;--c:#fff;--ink:#0f2a3d;--m:#5d7384;--g:#1fbf6b;--y:#f5c518;--r:#e03b3b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:linear-gradient(180deg,var(--bg2),var(--bg));min-height:100vh;color:#fff;font:15px/1.7 Vazirmatn,Tahoma,sans-serif;padding-bottom:96px}
+.w{max-width:520px;margin:0 auto;padding:0 12px}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:8px}
+.lg{display:flex;align-items:center;gap:8px;font-weight:800;line-height:1.1;direction:ltr}.lg img{height:46px;max-width:60px;object-fit:contain}.lg small{display:block;font-size:10px;font-weight:400;opacity:.85}.lg b{color:var(--g);display:block;font-size:18px}
+.pf{border:1px solid #2f5da8;border-radius:30px;padding:4px 12px 4px 6px;display:flex;align-items:center;gap:8px;background:#0a1f40;color:#fff;font:inherit;cursor:pointer}
+.pf i{width:34px;height:34px;border-radius:50%;background:#fff;color:#0d2a52;display:grid;place-items:center;font-style:normal}
+.ban{border-radius:20px;border:1px solid #2f5da8;min-height:150px;padding:18px;background:radial-gradient(circle at 20% 50%,#12804f,#0a1f40 70%) center/cover;display:flex;flex-direction:column;justify-content:center}
+.ban h1{margin:0;font-size:24px}.ban h1 b{color:var(--g)}.ban p{margin:4px 0 10px;font-size:14px}
+.btn{display:inline-block;background:var(--y);color:#222;font-weight:800;border:0;border-radius:12px;padding:7px 14px;font:inherit;font-weight:800;cursor:pointer}
+.rt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.card{background:var(--c);color:var(--ink);border-radius:16px;box-shadow:0 4px 14px #0004}
+.rt .card{padding:10px 4px;text-align:center;font-size:12px}.rt b{display:block;font-size:16px}.rt .ic{margin:0 auto 4px}
+.ic{width:40px;height:40px;display:grid;place-items:center;font-size:24px}.ic img{width:100%;height:100%;object-fit:contain}
+.wal{background:linear-gradient(135deg,#0a2f6a,#07142a);border:1px solid #2f5da8;border-radius:20px;padding:14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.wal .big{font-size:24px;font-weight:800}.wal .ic{width:64px;height:64px;font-size:44px}
+.row{display:flex;gap:8px;margin-top:8px}.row .btn{flex:1;text-align:center}.btn.g{background:var(--g);color:#fff}.btn.o{background:none;color:#fff;border:1px solid #fff8}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.grid .card{border:0;padding:10px 2px;text-align:center;font:inherit;font-size:12px;font-weight:600;cursor:pointer;min-height:92px}
+.cr{background:#fff;color:var(--ink);border-radius:18px;padding:12px 14px;margin:12px 0;box-shadow:0 4px 14px #0004}
+.cr h3{margin:0 0 4px;font-size:15px}.cr .nt{font-size:11px;color:var(--m);margin-bottom:4px}
+.cx{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #e3eaef}
+.ci{width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px;overflow:hidden;flex:none}.ci img{width:100%;height:100%;object-fit:contain}
+.cn{flex:1;direction:ltr;text-align:left;font-weight:800}.cn small{font-weight:400;color:var(--m)}
+.cv{font-weight:800;direction:ltr}.ch{font-size:12px;color:var(--g);direction:ltr;min-width:56px;text-align:center}.ch.dn{color:var(--r)}
+nav{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:0;right:0}
+nav div{max-width:520px;margin:0 8px;margin-inline:auto;background:#0a1f40;border:1px solid #2f5da8;border-radius:26px;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;box-shadow:0 4px 20px #0008}
+nav button{background:none;border:0;color:#fff;font:inherit;font-size:12px;padding:6px 0;border-radius:20px;cursor:pointer}nav button.on{background:#0f3d2e;color:var(--g);outline:1px solid var(--g)}nav span{display:block;font-size:20px}
+#sh{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:20}#sh.on{display:flex}
+#sh form,#sh div.b{background:#fff;color:var(--ink);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px}
+input{width:100%;border:1px solid #cbd6dd;border-radius:10px;padding:10px;font:inherit;margin:4px 0 8px;direction:ltr;text-align:left}
+#t{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#fff;color:#0f2a3d;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90%}#t.s{opacity:1}
+.hide{display:none!important}</style></head><body>
+<div class="w">
+<header><button class="pf" onclick="prof()" aria-label="پروفایل"><i>👤</i></button><div class="lg"><span id="lg"></span><div>HARIWA<b>EXCHANGE</b><small>Freedom in the financial world</small></div></div><button class="pf" id="hb" onclick="login()"><span id="hi">ثبت‌نام / ورود</span></button></header>
+<div class="ban" id="bn"><h1>صرافی <b>هریوا</b></h1><p>خرید و فروش تتر و سایر ارزهای دیجیتال</p><div><button class="btn" onclick="go('buy')">با اطمینان و سرعت بالا ‹</button></div></div>
+<div class="rt">
+<div class="card"><div class="ic" data-i="rate_hawala" data-e="🤝"></div>حواله ۱۰۰۰ لیر<b id="r3">–</b>AFN</div>
+<div class="card"><div class="ic" data-i="rate_buy" data-e="🟢"></div>خرید تتر<b id="r1">–</b>AFN</div>
+<div class="card"><div class="ic" data-i="rate_sell" data-e="🔴"></div>فروش تتر<b id="r2">–</b>AFN</div></div>
+<div class="wal"><div class="ic" data-i="wallet" data-e="👛"></div><div style="flex:1"><div style="font-size:13px">موجودی کیف پول شما</div><div class="big" id="bal">–</div>
+<div class="row"><button class="btn g" onclick="go('topup')">شارژ کیف پول</button><button class="btn o" onclick="go('wallet')">جزئیات</button></div></div></div>
+<div class="grid" id="gr"></div>
+<div class="cr"><h3>📈 نرخ ارزها</h3><div class="nt">نرخ‌ها توسط مدیریت هریوا ثبت می‌شوند.</div><div id="cl"></div></div>
+</div>
+<nav><div><button class="on">🏠<span></span>خانه</button><button onclick="go('tx')"><span>🔁</span>تراکنش‌ها</button><button onclick="go('wallet')"><span>👛</span>کیف پول</button><button onclick="prof()"><span>👤</span>حساب من</button></div></nav>
+<div id="sh" onclick="if(event.target==this)this.classList.remove('on')"></div><div id="t"></div>
 <script>
 const sb=supabase.createClient('https://rqbfitgdvmroslzhszur.supabase.co','sb_publishable_FMP9vGvJjZS1TtL1uGYdSA_XmdGiUyR');
-const $=i=>document.getElementById(i);let S={};
-const SL=[['logo','لوگو (بالای صفحه)'],['banner','عکس بنر بالا (عریض)'],['rate_hawala','کارت نرخ: حواله لیر'],['rate_buy','کارت نرخ: خرید تتر'],['rate_sell','کارت نرخ: فروش تتر'],['wallet','کیف پول'],['buy','خرید تتر'],['sell','فروش تتر'],['signals','سیگنال و تحلیل'],['exchanges','صرافی‌ها'],['hawala','حواله افغانستان'],['reviews','رضایت مشتریان'],['rates','نرخ ارزها'],['support','پشتیبانی و راهنمایی']];
+const $=i=>document.getElementById(i);let S={},me=null,CP=[];
 const toEn=s=>String(s||'').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
-function toast(s){const t=$('t');t.textContent=s;t.classList.add('s');setTimeout(()=>t.classList.remove('s'),3200)}
+const fa=(n,d=2)=>Number(n||0).toLocaleString('fa-IR',{maximumFractionDigits:d});
+function toast(s){const t=$('t');t.textContent=s;t.classList.add('s');setTimeout(()=>t.classList.remove('s'),3000)}
+const TILES=[['buy','خرید تتر','🟢'],['sell','فروش تتر','🔴'],['signals','سیگنال و تحلیل','📊'],['exchanges','صرافی‌ها','🏛️'],['hawala','حواله افغانستان','🇦🇫'],['reviews','رضایت مشتریان','⭐'],['rates','نرخ ارزها','📈'],['support','پشتیبانی و راهنمایی','🎧']];
+function icon(el){const u=S['icon_'+el.dataset.i];el.innerHTML=u?'<img src="'+u.replace(/"/g,'')+'" alt="">':el.dataset.e}
+function drawCoins(){const u=parseFloat(S.usd_afn_rate)||0,order=['BTC','ETH','USDT','SOL'];
+let L=CP.filter(c=>c.symbol!='USDT').map(c=>({s:c.symbol,v:Number(c.usd)*u,ch:c.change_pct}));
+L.push({s:'USDT',v:parseFloat(S.usdt_sell_rate)||0,ch:null});
+L.sort((a,b)=>(order.indexOf(a.s)<0?99:order.indexOf(a.s))-(order.indexOf(b.s)<0?99:order.indexOf(b.s)));
+$('cl').innerHTML=L.map(x=>{const ic=S['icon_coin_'+x.s],has=x.ch!==null&&x.ch!==undefined&&x.ch!=='',n=Number(x.ch);
+return '<div class="cx"><div class="ci">'+(ic?'<img src="'+ic.replace(/"/g,'')+'" alt="">':x.s.slice(0,3))+'</div><div class="cn">'+x.s+' <small>/ AFN</small></div><div class="cv">'+(x.v?fa(x.v,x.v<100?2:0):'–')+'</div><div class="ch'+(has&&n<0?' dn':'')+'">'+(has?(n>0?'+':'')+fa(n,2)+'%':'')+'</div></div>'}).join('')}
+function paint(){
+$('r1').textContent=fa(S.usdt_sell_rate);$('r2').textContent=fa(S.usdt_buy_rate);$('r3').textContent=fa(S.hawala_rate_per_1000,0);
+$('gr').innerHTML=TILES.map(t=>'<button class="card" onclick="go(\''+t[0]+'\')"><div class="ic" data-i="'+t[0]+'" data-e="'+t[2]+'" style="margin:0 auto 4px"></div>'+t[1]+'</button>').join('');
+document.querySelectorAll('.ic').forEach(icon);drawCoins();
+$('lg').innerHTML=S.icon_logo?'<img src="'+S.icon_logo.replace(/"/g,'')+'" alt="">':'📈';
+if(S.icon_banner)$('bn').style.backgroundImage='linear-gradient(90deg,#07142acc,#07142a22),url("'+S.icon_banner.replace(/"/g,'')+'")'}
+async function settings(){const{data}=await sb.from('settings').select('key,value');S={};(data||[]).forEach(x=>S[x.key]=x.value);paint()}
+async function loadCoins(){const{data}=await sb.from('crypto_prices').select('*');CP=data||[];drawCoins()}
+function go(k){if(!me)return login();toast('این بخش در مرحله بعد اضافه می‌شود.')}
+let regMode=false;
+const nm=u=>u&&u.user_metadata?((u.user_metadata.first_name||'')+' '+(u.user_metadata.last_name||'')).trim():'';
+const clean=v=>String(v||'').replace(/[<>&"']/g,'');
+function login(){regMode=false;authForm()}
+function authForm(){const r=regMode;$('sh').innerHTML='<form onsubmit="return doAuth(event)"><b>'+(r?'ثبت‌نام':'ورود')+'</b>'+(r?'<input id="fn" placeholder="نام" style="direction:rtl;text-align:right"><input id="ln" placeholder="نام خانوادگی" style="direction:rtl;text-align:right">':'')+'<input id="em" placeholder="ایمیل" autocomplete="username"><input id="pw" type="password" placeholder="رمز عبور (حداقل ۶ حرف)" autocomplete="current-password"><button class="btn g" style="width:100%" type="submit">'+(r?'ثبت‌نام':'ورود')+'</button><p style="text-align:center;margin:8px 0 0"><a href="#" onclick="regMode=!regMode;authForm();return false" style="color:#1a9a73">'+(r?'حساب دارید؟ وارد شوید':'حساب ندارید؟ ثبت‌نام')+'</a></p></form>';$('sh').classList.add('on')}
 function idToEmail(v){v=toEn(v).trim();if(v.includes('@'))return v;const d=v.replace(/\D/g,'');return d.length>=8?d+'@phone.hariwa-exchange.app':''}
-async function login(){const e=idToEmail($('em').value);if(!e)return toast('ایمیل یا شماره را درست وارد کنید.');const{error}=await sb.auth.signInWithPassword({email:e,password:$('pw').value});if(error)toast('ورود ناموفق بود.')}
-function shrink(f,max){return new Promise((res,rej)=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(),'image/png');URL.revokeObjectURL(u)};i.onerror=rej;i.src=u})}
-function draw(){$('app').innerHTML=SL.map(([k,n])=>{const u=S['icon_'+k];return '<div class="it"><div class="pv">'+(u?'<img src="'+u.replace(/"/g,'')+'">':'خالی')+'</div><label>'+n+'<input type="file" accept="image/png,image/jpeg,image/webp" data-k="'+k+'"></label>'+(u?'<button class="o" data-d="'+k+'">حذف</button>':'')+'</div>'}).join('')}
-async function load(){const{data}=await sb.from('settings').select('key,value').like('key','icon_%');S={};(data||[]).forEach(x=>S[x.key]=x.value);draw()}
-async function save(k,v){const{error}=await sb.from('settings').upsert({key:'icon_'+k,value:v,is_public:true,updated_at:new Date().toISOString()});if(error)throw error;S['icon_'+k]=v}
-document.addEventListener('change',async e=>{const i=e.target;if(!i.dataset.k||!i.files[0])return;const f=i.files[0];
-if(f.size>5e6)return toast('حجم عکس بیشتر از ۵ مگابایت است.');
-try{const b=await shrink(f,i.dataset.k=='banner'?1200:256);const p=i.dataset.k+'-'+Date.now()+'.png';
-const{error}=await sb.storage.from('icons').upload(p,b,{contentType:'image/png'});if(error)throw error;
-await save(i.dataset.k,sb.storage.from('icons').getPublicUrl(p).data.publicUrl);toast('آپلود شد.');draw()}catch(x){toast('خطا: '+(x.message||x))}});
-document.addEventListener('click',async e=>{const k=e.target.dataset&&e.target.dataset.d;if(!k)return;try{await save(k,'');toast('حذف شد.');draw()}catch(x){toast('خطا: '+x.message)}});
-sb.auth.onAuthStateChange((_e,s)=>{setTimeout(async()=>{const me=s&&s.user;$('auth').classList.toggle('hide',!!me);if(!me){$('app').classList.add('hide');return}
-const{data:p}=await sb.from('profiles').select('is_admin').eq('id',me.id).single();const ok=!!(p&&p.is_admin);$('app').classList.toggle('hide',!ok);$('no').classList.toggle('hide',ok);if(ok)load()},0)});
+async function doAuth(e){e.preventDefault();const m=idToEmail($('em').value),pw=$('pw').value;if(!m)return toast('ایمیل را درست وارد کنید.'),false;
+if(regMode){const f=$('fn').value.trim(),l=$('ln').value.trim();if(!f||!l)return toast('نام و نام خانوادگی را وارد کنید.'),false;if(pw.length<6)return toast('رمز عبور حداقل ۶ حرف باشد.'),false;
+const{data,error}=await sb.auth.signUp({email:m,password:pw,options:{data:{first_name:f,last_name:l}}});if(error)toast(error.message);else{toast(data.session?'ثبت‌نام شد.':'ثبت‌نام انجام شد؛ ایمیل را تأیید و وارد شوید.');if(data.session)$('sh').classList.remove('on')}}
+else{const{error}=await sb.auth.signInWithPassword({email:m,password:pw});if(error)toast('ایمیل یا رمز درست نیست.');else $('sh').classList.remove('on')}return false}
+function prof(){if(!me)return login();const md=me.user_metadata||{};
+$('sh').innerHTML='<div class="b" style="max-height:85vh;overflow:auto"><b>'+clean(nm(me)||'کاربر')+'</b><div style="color:#5d7384;direction:ltr;text-align:right">'+clean((me.email||'').replace('@phone.hariwa-exchange.app',''))+'</div>'+
+'<input id="wa" placeholder="شماره واتساپ (اختیاری)" value="'+clean(md.whatsapp)+'"><input id="tg" placeholder="آیدی تلگرام (اختیاری)" value="'+clean(md.telegram)+'"><button class="btn g" style="width:100%" onclick="saveP()">ذخیره</button>'+
+'<input id="np" type="password" placeholder="رمز عبور جدید" style="margin-top:12px"><button class="btn" style="width:100%;background:#e6edf2" onclick="chPw()">تغییر رمز عبور</button>'+
+'<p class="m" style="color:#5d7384">درباره ما: صرافی هریوا؛ خرید و فروش تتر و حواله افغانستان.</p>'+
+'<div class="row"><a class="btn" style="text-align:center;text-decoration:none;background:#25d366;color:#fff" href="'+clean(S.whatsapp_channel)+'" target="_blank" rel="noopener">کانال واتساپ</a><a class="btn" style="text-align:center;text-decoration:none;background:#2aa3e0;color:#fff" href="https://t.me/hariwaexchange" target="_blank" rel="noopener">کانال تلگرام</a></div>'+
+'<div class="row"><button class="btn o" style="color:#d24545;border-color:#d24545" onclick="sb.auth.signOut();$(\'sh\').classList.remove(\'on\')">خروج از حساب</button></div></div>';$('sh').classList.add('on')}
+async function saveP(){const{error}=await sb.auth.updateUser({data:{whatsapp:$('wa').value.trim(),telegram:$('tg').value.trim()}});toast(error?error.message:'ذخیره شد.')}
+async function chPw(){const p=$('np').value;if(p.length<6)return toast('رمز عبور حداقل ۶ حرف باشد.');const{error}=await sb.auth.updateUser({password:p});toast(error?error.message:'رمز عبور تغییر کرد.')}
+sb.auth.onAuthStateChange((_e,s)=>{setTimeout(async()=>{me=s&&s.user||null;$('hb').classList.toggle('hide',!!me);
+if(me){const{data}=await sb.from('profiles').select('balance_afn').eq('id',me.id).single();$('bal').textContent=fa(data&&data.balance_afn)+' AFN'}else $('bal').textContent='–'},0)});
+settings();loadCoins();
 </script></body></html>
