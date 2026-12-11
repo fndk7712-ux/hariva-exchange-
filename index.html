@@ -75,12 +75,11 @@ function toast(s){const t=$('t');t.textContent=s;t.classList.add('s');setTimeout
 const TILES=[['buy','خرید تتر','🟢'],['sell','فروش تتر','🔴'],['signals','سیگنال و تحلیل','📊'],['exchanges','صرافی‌ها','🏛️'],['hawala','حواله افغانستان','🇦🇫'],['reviews','رضایت مشتریان','⭐'],['rates','دعوت و کسب درآمد','🎁'],['support','پشتیبانی و راهنمایی','🎧']];
 function icon(el){const u=S['icon_'+el.dataset.i];el.innerHTML=u?'<img src="'+u.replace(/"/g,'')+'" alt="">':el.dataset.e}
 function drawCoins(){const u=parseFloat(S.usd_afn_rate)||0,order=['BTC','ETH','USDT','SOL','PAXG'];
-let L=CP.filter(c=>c.symbol!='USDT'&&c.symbol!='TRX').map(c=>({s:c.symbol,v:Number(c.usd)*u,ch:c.change_pct,u:'AFN'}));
-L.push({s:'USDT',v:parseFloat(S.usdt_sell_rate)||0,ch:null,u:'AFN'});
-L.push({s:'PAXG',v:parseFloat(S.paxg_price_afn)||245085,ch:null,u:'AFN',e:'🥇'});
+let L=CP.filter(c=>c.symbol!='USDT'&&c.symbol!='TRX').map(c=>({s:c.symbol,n:c.symbol,v:Number(c.usd)*u,ch:c.change_pct,e:c.symbol=='PAXG'?'🥇':''}));
+L.push({s:'USDT',n:'USDT',v:parseFloat(S.usdt_sell_rate)||0,ch:null});
 L.sort((a,b)=>(order.indexOf(a.s)<0?99:order.indexOf(a.s))-(order.indexOf(b.s)<0?99:order.indexOf(b.s)));
 $('cl').innerHTML=L.map(x=>{const ic=S['icon_coin_'+x.s],has=x.ch!==null&&x.ch!==undefined&&x.ch!=='',n=Number(x.ch);
-return '<div class="cx"><div class="ci">'+(ic?'<img src="'+ic.replace(/"/g,'')+'" alt="">':(x.e||x.s.slice(0,3)))+'</div><div class="cn">'+(x.n||x.s)+' <small>/ '+x.u.replace('AFN / ','')+(x.u=='AFN'?' AFN':'').replace('/ AFN AFN','/ AFN')+'</small></div><div class="cv">'+(x.v?fa(x.v,x.v<100?2:0):'–')+'</div><div class="ch'+(has&&n<0?' dn':'')+'">'+(has?(n>0?'+':'')+fa(n,2)+'%':'')+'</div></div>'}).join('')}
+return '<div class="cx"><div class="ci">'+(ic?'<img src="'+ic.replace(/"/g,'')+'" alt="">':(x.e||x.s.slice(0,3)))+'</div><div class="cn">'+x.n+' <small>/ AFN</small></div><div class="cv">'+(x.v?fa(x.v,x.v<100?2:0):'–')+'</div><div class="ch'+(has&&n<0?' dn':'')+'">'+(has?(n>0?'+':'')+fa(n,2)+'%':'')+'</div></div>'}).join('')}
 function paint(){
 $('r1').textContent=fa(S.usdt_sell_rate);$('r2').textContent=fa(S.usdt_buy_rate);$('r3').textContent=fa(S.usd_afn_rate);
 $('gr').innerHTML=TILES.map(t=>'<button class="card" onclick="go(\''+t[0]+'\')"><div class="ic" data-i="'+t[0]+'" data-e="'+t[2]+'" style="margin:0 auto 4px"></div>'+t[1]+'</button>').join('');
