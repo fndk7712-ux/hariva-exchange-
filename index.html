@@ -74,10 +74,10 @@ const clean=v=>String(v||'').replace(/[<>&"']/g,'');
 function toast(s){const t=$('t');t.textContent=s;t.classList.add('s');setTimeout(()=>t.classList.remove('s'),3200)}
 const TILES=[['buy','خرید تتر','🟢'],['sell','فروش تتر','🔴'],['signals','سیگنال و تحلیل','📊'],['exchanges','صرافی‌ها','🏛️'],['hawala','حواله افغانستان','🇦🇫'],['reviews','رضایت مشتریان','⭐'],['rates','دعوت و کسب درآمد','🎁'],['support','پشتیبانی و راهنمایی','🎧']];
 function icon(el){const u=S['icon_'+el.dataset.i];el.innerHTML=u?'<img src="'+u.replace(/"/g,'')+'" alt="">':el.dataset.e}
-function drawCoins(){const u=parseFloat(S.usd_afn_rate)||0,order=['BTC','ETH','USDT','SOL','GOLD'];
+function drawCoins(){const u=parseFloat(S.usd_afn_rate)||0,order=['BTC','ETH','USDT','SOL','PAXG'];
 let L=CP.filter(c=>c.symbol!='USDT'&&c.symbol!='TRX').map(c=>({s:c.symbol,v:Number(c.usd)*u,ch:c.change_pct,u:'AFN'}));
 L.push({s:'USDT',v:parseFloat(S.usdt_sell_rate)||0,ch:null,u:'AFN'});
-L.push({s:'GOLD',n:'Digital Gold',v:parseFloat(S.gold_price_afn_gram)||0,ch:null,u:'AFN / گرم',e:'🥇'});
+L.push({s:'PAXG',v:parseFloat(S.paxg_price_afn)||245085,ch:null,u:'AFN',e:'🥇'});
 L.sort((a,b)=>(order.indexOf(a.s)<0?99:order.indexOf(a.s))-(order.indexOf(b.s)<0?99:order.indexOf(b.s)));
 $('cl').innerHTML=L.map(x=>{const ic=S['icon_coin_'+x.s],has=x.ch!==null&&x.ch!==undefined&&x.ch!=='',n=Number(x.ch);
 return '<div class="cx"><div class="ci">'+(ic?'<img src="'+ic.replace(/"/g,'')+'" alt="">':(x.e||x.s.slice(0,3)))+'</div><div class="cn">'+(x.n||x.s)+' <small>/ '+x.u.replace('AFN / ','')+(x.u=='AFN'?' AFN':'').replace('/ AFN AFN','/ AFN')+'</small></div><div class="cv">'+(x.v?fa(x.v,x.v<100?2:0):'–')+'</div><div class="ch'+(has&&n<0?' dn':'')+'">'+(has?(n>0?'+':'')+fa(n,2)+'%':'')+'</div></div>'}).join('')}
