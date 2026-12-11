@@ -113,5 +113,5 @@ else if(d.anew){const{error}=await sb.from('agents').insert({province:'نمای�
 sb.auth.onAuthStateChange((_e,s)=>{setTimeout(async()=>{const me=s&&s.user;$('auth').classList.toggle('hide',!!me);$('lo').classList.toggle('hide',!me);
 if(!me){$('app').classList.add('hide');$('no').classList.add('hide');return}
 const{data:p}=await sb.from('profiles').select('is_admin').eq('id',me.id).single();const ok=!!(p&&p.is_admin);
-$('app').classList.toggle('hide',!ok);$('no').classList.toggle('hide',!ok?false:true);$('no').classList.toggle('hide',ok);if(ok){loadOrders();loadSettings();loadCoins();loadIcons();loadAgents();loadUsers()}},0)});
+$('app').classList.toggle('hide',!ok);$('no').classList.toggle('hide',ok);if(ok){loadOrders();loadSettings();loadCoins();loadIcons();loadAgents();loadUsers()}},0)});
 </script></body></html>
