@@ -1,5 +1,6 @@
 <!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>صرافی هریوا | Hariwa Exchange</title>
-<meta name="claude:search" content="صفحه اصلی صرافی هریوا برای خرید و فروش تتر و حواله افغانستان. نرخ دالر، طلای دیجیتال، موجودی کیف پول، میانبرها و منوی پروفایل کشویی. تم سرمه‌ای و سبز.">
+<meta name="claude:search" content="سایت صرافی هریوا برای خرید و فروش تتر، حواله افغانستان، کیف پول و برداشت. نرخ دالر، طلای دیجیتال، تراکنش‌ها، دعوت دوستان و کسب درآمد. تم سرمه‌ای و سبز.">
+<meta name="theme-color" content="#07142a"><link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <style>
@@ -12,33 +13,38 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
 .pf{border:1px solid #2f5da8;border-radius:30px;padding:4px 6px 4px 12px;display:flex;align-items:center;gap:8px;background:#0a1f40;color:#fff;font:inherit;cursor:pointer;max-width:130px}
 .pf span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
 .pf i{width:34px;height:34px;border-radius:50%;background:#fff;color:#0d2a52;display:grid;place-items:center;font-style:normal;flex:none}
-.ban{border-radius:20px;border:1px solid #2f5da8;min-height:150px;padding:18px;background:radial-gradient(circle at 20% 50%,#12804f,#0a1f40 70%) center/cover;display:flex;flex-direction:column;justify-content:center}
+.ban{position:relative;overflow:hidden;border-radius:20px;border:1px solid #2f5da8;min-height:150px;padding:18px;background:radial-gradient(circle at 20% 50%,#12804f,#0a1f40 70%) center/cover;display:flex;flex-direction:column;justify-content:center}
+.bl{position:absolute;inset:0}.bl i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity .9s}.bl i.on{opacity:1}
+.bo{position:absolute;inset:0;background:linear-gradient(90deg,#07142acc,#07142a22)}.bt{position:relative;z-index:1}
 .ban h1{margin:0;font-size:24px}.ban h1 b{color:var(--g)}.ban p{margin:4px 0 10px;font-size:14px}
 .btn{display:inline-block;background:var(--y);color:#222;font-weight:800;border:0;border-radius:12px;padding:7px 14px;font:inherit;font-weight:800;cursor:pointer}
+.btn:disabled{opacity:.5}
 .rt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
 .card{background:var(--c);color:var(--ink);border-radius:16px;box-shadow:0 4px 14px #0004}
 .rt .card{padding:10px 4px;text-align:center;font-size:12px}.rt b{display:block;font-size:16px}.rt .ic{margin:0 auto 4px}
 .ic{width:40px;height:40px;display:grid;place-items:center;font-size:24px}.ic img{width:100%;height:100%;object-fit:contain}
-.wal{background:linear-gradient(135deg,#0a2f6a,#07142a);border:1px solid #2f5da8;border-radius:20px;padding:14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.wal{background:linear-gradient(135deg,#0a2f6a,#07142a);border:1px solid #2f5da8;border-radius:20px;padding:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
 .wal .big{font-size:24px;font-weight:800;direction:ltr;text-align:right}.wal .ic{width:64px;height:64px;font-size:44px}
 .row{display:flex;gap:8px;margin-top:8px}.row .btn{flex:1;text-align:center}.btn.g{background:var(--g);color:#fff}.btn.o{background:none;color:#fff;border:1px solid #fff8}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
 .grid .card{border:0;padding:10px 2px;text-align:center;font:inherit;font-size:12px;font-weight:600;cursor:pointer;min-height:92px}
 .cr{background:#fff;color:var(--ink);border-radius:18px;padding:12px 14px;margin:12px 0;box-shadow:0 4px 14px #0004}
-.cr h3{margin:0 0 4px;font-size:15px}.cr .nt{font-size:11px;color:var(--m);margin-bottom:4px}
+.cr h3{margin:0 0 4px;font-size:15px}.cr .nt{font-size:11px;color:var(--m);margin-bottom:4px}.cr label{display:block;font-size:12px;color:var(--m);margin-top:8px}
 .cx{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #e3eaef}
 .ci{width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px;overflow:hidden;flex:none}.ci img{width:100%;height:100%;object-fit:contain}
 .cn{flex:1;direction:ltr;text-align:left;font-weight:800}.cn small{font-weight:400;color:var(--m)}
 .cv{font-weight:800;direction:ltr}.ch{font-size:12px;color:var(--g);direction:ltr;min-width:56px;text-align:center}.ch.dn{color:var(--r)}
-nav{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:0;right:0}
+nav{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:0;right:0;z-index:22}
 nav div{max-width:520px;margin:0 8px;margin-inline:auto;background:#0a1f40;border:1px solid #2f5da8;border-radius:26px;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;box-shadow:0 4px 20px #0008}
 nav button{background:none;border:0;color:#fff;font:inherit;font-size:12px;padding:6px 0;border-radius:20px;cursor:pointer}nav button.on{background:#0f3d2e;color:var(--g);outline:1px solid var(--g)}nav span{display:block;font-size:20px}
+nav .ic{width:26px;height:26px;margin:0 auto 2px;font-size:20px}
 #ov{position:fixed;inset:0;background:#000a;display:none;z-index:24}#ov.on{display:block}
 #sh{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:30}#sh.on{display:flex}
 #sh div.b{background:#fff;color:var(--ink);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px;max-height:90vh;overflow:auto}
 #sh h4{margin:0 0 8px;font-size:16px}#sh label{display:block;font-size:12px;color:var(--m);margin-top:6px}
-input{width:100%;border:1px solid #cbd6dd;border-radius:10px;padding:10px;font:inherit;margin:4px 0 8px;direction:ltr;text-align:left}
-input.fa{direction:rtl;text-align:right}
+input,select,textarea{width:100%;border:1px solid #cbd6dd;border-radius:10px;padding:10px;font:inherit;margin:4px 0 8px;direction:ltr;text-align:left;background:#fff;color:var(--ink)}
+textarea{min-height:70px;direction:rtl;text-align:right}
+input.fa,select{direction:rtl;text-align:right}
 #dr{position:fixed;top:0;bottom:0;right:0;width:min(88vw,380px);background:#f5f8fb;color:var(--ink);transform:translateX(105%);transition:transform .25s;z-index:25;overflow:auto;border-radius:22px 0 0 22px;box-shadow:-6px 0 30px #0007}#dr.on{transform:none}
 .dh{background:linear-gradient(135deg,#0a2f6a,#061126);color:#fff;padding:20px 16px 26px;position:relative;display:flex;gap:12px;align-items:center;border-radius:0 0 26px 26px;border-bottom:3px solid #d4a72c}
 .dl{width:64px;height:64px;border-radius:50%;border:3px solid #d4a72c;background:#061126;display:grid;place-items:center;overflow:hidden;font-size:28px;flex:none}.dl img{width:100%;height:100%;object-fit:contain}
@@ -48,10 +54,26 @@ input.fa{direction:rtl;text-align:right}
 .mi i{font-style:normal;font-size:22px;width:28px;text-align:center}.mi s{margin-inline-start:auto;text-decoration:none;color:#0a2f6a;font-size:20px}
 .mi.wa{background:#e8f8ec}.mi.tg{background:#e1effc}.mi.out{color:#e03b3b;border:1.5px solid #e03b3b;box-shadow:none;margin-bottom:20px}
 #t{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#fff;color:#0f2a3d;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;max-width:90%}#t.s{opacity:1}
+#pg{position:fixed;inset:0;background:linear-gradient(180deg,var(--bg2),var(--bg));z-index:20;overflow:auto;display:none;padding:calc(12px + env(safe-area-inset-top,0px)) 0 110px}#pg.on{display:block}
+.ph{display:flex;align-items:center;gap:10px;margin:4px 0 12px}.ph h2{margin:0;font-size:20px}
+.bk{width:38px;height:38px;border-radius:50%;border:1px solid #2f5da8;background:#0a1f40;color:#fff;font-size:22px;cursor:pointer}
+.tb{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0a1f40;border:1px solid #2f5da8;border-radius:16px;padding:5px;margin-bottom:12px}
+.tb button{background:none;border:0;color:#fff;font:inherit;font-size:13px;font-weight:600;padding:8px 4px;border-radius:12px;cursor:pointer}.tb button.on{background:var(--g)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding-bottom:4px}.chips button{flex:none;background:#0a1f40;border:1px solid #2f5da8;color:#fff;border-radius:20px;padding:6px 12px;font:inherit;font-size:12px;cursor:pointer}.chips button.on{background:var(--g)}
+.xc{display:flex;gap:12px;align-items:center;background:#fff;color:var(--ink);border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 4px 14px #0004;cursor:pointer}
+.xl{width:52px;height:52px;border-radius:12px;background:#eef3f6;color:var(--ink);display:grid;place-items:center;font-weight:800;overflow:hidden;flex:none}.xl img{width:100%;height:100%;object-fit:contain}
+.xc .tx{flex:1;min-width:0}.xc b{display:block}.xc p{margin:0;font-size:12px;color:var(--m);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.xc.ag p{display:block}
+.em{text-align:center;opacity:.8;margin-top:30px}
+.ul{margin:6px 0 10px;padding-inline-start:20px;font-size:13px}
+.wr{background:#fff4e0;color:#7a4b00;border-radius:12px;padding:10px;font-size:12px;margin:8px 0}
+.ab{border:1px solid #e3eaef;border-radius:12px;padding:10px;margin:8px 0}.ab .v{direction:ltr;word-break:break-all;font-weight:800;font-size:13px;text-align:left}.ab img{width:140px;height:140px;object-fit:contain;display:block;margin:8px auto 0}
+.sm div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #eef2f5;font-size:13px}
+.stp{display:flex;gap:6px;margin-bottom:10px}.stp i{flex:1;height:5px;border-radius:3px;background:#cfdbe4}.stp i.on{background:var(--g)}
+details{border-top:1px solid #e3eaef;padding:8px 0}summary{font-weight:700;cursor:pointer}details p{margin:6px 0;font-size:13px;white-space:pre-line}
 .hide{display:none!important}</style></head><body>
 <div class="w">
 <header><button class="pf" onclick="prof()" aria-label="پروفایل"><i>👤</i><span id="pn"></span></button><div class="lg"><span id="lg"></span><div>HARIWA<b>EXCHANGE</b><small>Freedom in the financial world</small></div></div><button class="pf" id="hb" onclick="login()"><span id="hi">ثبت‌نام / ورود</span></button></header>
-<div class="ban" id="bn"><h1>صرافی <b>هریوا</b></h1><p>خرید و فروش تتر و سایر ارزهای دیجیتال</p><div><button class="btn" onclick="go('buy')">با اطمینان و سرعت بالا ‹</button></div></div>
+<div class="ban" id="bn"><div class="bl" id="bl"></div><div class="bo"></div><div class="bt"><h1>صرافی <b>هریوا</b></h1><p>خرید و فروش تتر و سایر ارزهای دیجیتال</p><div><button class="btn" onclick="go('buy')">با اطمینان و سرعت بالا ‹</button></div></div></div>
 <div class="rt">
 <div class="card"><div class="ic" data-i="rate_hawala" data-e="💵"></div>دالر به افغانی<b id="r3">–</b>AFN</div>
 <div class="card"><div class="ic" data-i="rate_buy" data-e="🟢"></div>خرید تتر<b id="r1">–</b>AFN</div>
@@ -61,19 +83,41 @@ input.fa{direction:rtl;text-align:right}
 <div class="grid" id="gr"></div>
 <div class="cr"><h3>📈 نرخ ارزها</h3><div class="nt">نرخ‌ها توسط مدیریت هریوا ثبت می‌شوند.</div><div id="cl"></div></div>
 </div>
-<nav><div><button class="on">🏠<span></span>خانه</button><button onclick="go('tx')"><span>🔁</span>تراکنش‌ها</button><button onclick="go('wallet')"><span>👛</span>کیف پول</button><button onclick="prof()"><span>👤</span>حساب من</button></div></nav>
+<div id="pg"></div>
+<nav><div><button class="on" onclick="closePg()"><span class="ic" data-i="nav_home" data-e="🏠"></span>خانه</button><button onclick="go('tx')"><span class="ic" data-i="nav_tx" data-e="🔁"></span>تراکنش‌ها</button><button onclick="go('wallet')"><span class="ic" data-i="nav_wallet" data-e="👛"></span>کیف پول</button><button onclick="prof()"><span class="ic" data-i="nav_me" data-e="👤"></span>حساب من</button></div></nav>
 <div id="ov" onclick="closeDr()"></div><div id="dr"></div>
 <div id="sh" onclick="if(event.target==this)closeSh()"></div><div id="t"></div>
 <script>
 const sb=supabase.createClient('https://rqbfitgdvmroslzhszur.supabase.co','sb_publishable_FMP9vGvJjZS1TtL1uGYdSA_XmdGiUyR');
-const $=i=>document.getElementById(i);let S={},me=null,CP=[];
+const $=i=>document.getElementById(i);let S={},me=null,CP=[],BAL=0,F={},BT=null,DP=null;
 const WA='https://whatsapp.com/channel/0029Vb69OKI9Bb5xZvhWnW2l',TG='https://t.me/hariwaexchange';
 const toEn=s=>String(s||'').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
 const fa=(n,d=2)=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:d});
 const clean=v=>String(v||'').replace(/[<>&"']/g,'');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>parseFloat(toEn(v).replace(/,/g,''))||0;
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random();
+const dt=s=>s?'<span dir="ltr">'+new Date(s).toLocaleString('en-GB',{dateStyle:'short',timeStyle:'short'})+'</span>':'';
+const okUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+const lsGet=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const isApp=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+try{const q=new URLSearchParams(location.search).get('ref');if(q)lsSet('hx_ref',q.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12))}catch(e){}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e});
+window.addEventListener('appinstalled',()=>{DP=null});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 function toast(s){const t=$('t');t.textContent=s;t.classList.add('s');setTimeout(()=>t.classList.remove('s'),3200)}
+const KD={dep_usdt:'واریز تتر',dep_afn:'واریز افغانی',buy:'خرید تتر',sell:'فروش تتر',hawala_try:'حواله لیر',hawala_usdt:'حواله تتر',wd_usdt:'برداشت تتر',wd_afn:'برداشت افغانی'};
+const ST={pending:'در انتظار بررسی',paid:'پول دریافت شد',processing:'در حال انجام',completed:'تکمیل شد',rejected:'رد شد'};
+const NW={BINANCE:'آیدی بایننس',BEP20:'شبکه BEP20',TRC20:'شبکه TRC20'};
+const NA={BINANCE:['binance_id','binance'],BEP20:['bep20_address','bep20'],TRC20:['trc20_address','trc20']};
+const ER={wrong_pin:'پین کد درست نیست.',locked:'به‌خاطر چند بار اشتباه، ۱۵ دقیقه قفل شد.',no_pin:'ابتدا پین کد بسازید.',bad_pin:'پین کد باید 4 تا 6 رقم باشد.',insufficient:'موجودی کیف پول کافی نیست.',bad_amount:'مقدار یا مبلغ درست نیست.',need_receipt:'رسید را آپلود کنید.',bad_receipt:'رسید معتبر نیست.',need_txid:'شناسه تراکنش را بنویسید.',need_addr:'آدرس یا آیدی دریافت را بنویسید.',bad_network:'شبکه درست انتخاب نشده.',need_receiver:'نماینده و گیرنده را کامل کنید.',no_rate:'نرخ هنوز ثبت نشده است.',no_fee:'کارمزد این شبکه هنوز ثبت نشده است.',auth:'ابتدا وارد شوید.',server:'خطای سرور؛ دوباره تلاش کنید.'};
 const TILES=[['buy','خرید تتر','🟢'],['sell','فروش تتر','🔴'],['signals','سیگنال و تحلیل','📊'],['exchanges','صرافی‌ها','🏛️'],['hawala','حواله افغانستان','🇦🇫'],['reviews','رضایت مشتریان','⭐'],['rates','دعوت و کسب درآمد','🎁'],['support','پشتیبانی و راهنمایی','🎧']];
 function icon(el){const u=S['icon_'+el.dataset.i];el.innerHTML=u?'<img src="'+u.replace(/"/g,'')+'" alt="">':el.dataset.e}
+function banner(){const u=['banner','banner2','banner3'].map(k=>S['icon_'+k]).filter(Boolean);clearInterval(BT);
+$('bl').innerHTML=u.map((x,i)=>'<i class="'+(i?'':'on')+'" style="background-image:url(\''+x.replace(/["\'()\\]/g,'')+'\')"></i>').join('');
+if(u.length>1){let n=0;const sec=Math.max(2,parseFloat(S.banner_seconds)||4);BT=setInterval(()=>{const L=$('bl').children;if(L.length<2)return;L[n].classList.remove('on');n=(n+1)%L.length;L[n].classList.add('on')},sec*1000)}}
 function drawCoins(){const u=parseFloat(S.usd_afn_rate)||0,order=['BTC','ETH','USDT','SOL','PAXG'];
 let L=CP.filter(c=>c.symbol!='USDT'&&c.symbol!='TRX').map(c=>({s:c.symbol,n:c.symbol,v:Number(c.usd)*u,ch:c.change_pct,e:c.symbol=='PAXG'?'🥇':''}));
 L.push({s:'USDT',n:'USDT',v:parseFloat(S.usdt_sell_rate)||0,ch:null});
@@ -83,12 +127,13 @@ return '<div class="cx"><div class="ci">'+(ic?'<img src="'+ic.replace(/"/g,'')+'
 function paint(){
 $('r1').textContent=fa(S.usdt_sell_rate);$('r2').textContent=fa(S.usdt_buy_rate);$('r3').textContent=fa(S.usd_afn_rate);
 $('gr').innerHTML=TILES.map(t=>'<button class="card" onclick="go(\''+t[0]+'\')"><div class="ic" data-i="'+t[0]+'" data-e="'+t[2]+'" style="margin:0 auto 4px"></div>'+t[1]+'</button>').join('');
-document.querySelectorAll('.ic').forEach(icon);drawCoins();
-$('lg').innerHTML=S.icon_logo?'<img src="'+S.icon_logo.replace(/"/g,'')+'" alt="">':'📈';
-if(S.icon_banner)$('bn').style.backgroundImage='linear-gradient(90deg,#07142acc,#07142a22),url("'+S.icon_banner.replace(/"/g,'')+'")'}
+document.querySelectorAll('.ic').forEach(icon);drawCoins();banner();
+$('lg').innerHTML=S.icon_logo?'<img src="'+S.icon_logo.replace(/"/g,'')+'" alt="">':'📈'}
 async function settings(){const{data}=await sb.from('settings').select('key,value');S={};(data||[]).forEach(x=>S[x.key]=x.value);paint()}
 async function loadCoins(){const{data}=await sb.from('crypto_prices').select('*');CP=data||[];drawCoins()}
-function go(k){if(!me)return login();toast('این بخش در مرحله بعد اضافه می‌شود.')}
+async function loadBal(){if(!me)return;const{data}=await sb.from('profiles').select('balance_afn').eq('id',me.id).single();BAL=Number(data&&data.balance_afn)||0;$('bal').textContent=fa(BAL)+' AFN'}
+function go(k){if(!me)return login();const m={buy:()=>wiz('buy'),sell:()=>wiz('sell'),hawala:openHawala,tx:openTx,wallet:openWallet,topup:openTopup,exchanges:openEx,signals:openSig,reviews:openRev,support:openHelp,rates:openRef};(m[k]||(()=>toast('این بخش به‌زودی اضافه می‌شود.')))()}
+/* ---------- ورود و پروفایل ---------- */
 let regMode=false;
 const md=()=>(me&&me.user_metadata)||{};
 const fullName=()=>((md().first_name||'')+' '+(md().last_name||'')).trim();
@@ -96,34 +141,199 @@ function setHead(){$('pn').textContent=me?(md().first_name||'حساب من'):''}
 function sh(html){$('sh').innerHTML='<div class="b">'+html+'</div>';$('sh').classList.add('on')}
 function closeSh(){$('sh').classList.remove('on')}
 function login(){regMode=false;authForm()}
-function authForm(){const r=regMode;sh('<h4>'+(r?'ثبت‌نام':'ورود')+'</h4><form onsubmit="return doAuth(event)">'+(r?'<input id="fn" class="fa" placeholder="نام"><input id="ln" class="fa" placeholder="نام خانوادگی">':'')+'<input id="em" placeholder="ایمیل" autocomplete="username"><input id="pw" type="password" placeholder="رمز عبور (حداقل 6 حرف)" autocomplete="current-password"><button class="btn g" style="width:100%" type="submit">'+(r?'ثبت‌نام':'ورود')+'</button></form><p style="text-align:center;margin:8px 0 0"><a href="#" onclick="regMode=!regMode;authForm();return false" style="color:#1a9a73">'+(r?'حساب دارید؟ وارد شوید':'حساب ندارید؟ ثبت‌نام')+'</a></p>')}
+function authForm(){const r=regMode;sh('<h4>'+(r?'ثبت‌نام':'ورود')+'</h4><form onsubmit="return doAuth(event)">'+(r?'<input id="fn" class="fa" placeholder="نام"><input id="ln" class="fa" placeholder="نام خانوادگی">':'')+'<input id="em" placeholder="ایمیل" autocomplete="username"><input id="pw" type="password" placeholder="رمز عبور (حداقل 6 حرف)" autocomplete="current-password">'+(r?'<input id="rf" placeholder="کد دعوت (اختیاری)" value="'+esc(lsGet('hx_ref'))+'">':'')+'<button class="btn g" style="width:100%" type="submit">'+(r?'ثبت‌نام':'ورود')+'</button></form><p style="text-align:center;margin:8px 0 0"><a href="#" onclick="regMode=!regMode;authForm();return false" style="color:#1a9a73">'+(r?'حساب دارید؟ وارد شوید':'حساب ندارید؟ ثبت‌نام')+'</a></p>')}
 function idToEmail(v){v=toEn(v).trim();if(v.includes('@'))return v;const d=v.replace(/\D/g,'');return d.length>=8?d+'@phone.hariwa-exchange.app':''}
 async function doAuth(e){e.preventDefault();const m=idToEmail($('em').value),pw=$('pw').value;if(!m)return toast('ایمیل را درست وارد کنید.'),false;
-if(regMode){const f=$('fn').value.trim(),l=$('ln').value.trim();if(!f||!l)return toast('نام و نام خانوادگی را وارد کنید.'),false;if(pw.length<6)return toast('رمز عبور حداقل 6 حرف باشد.'),false;
-const{data,error}=await sb.auth.signUp({email:m,password:pw,options:{data:{first_name:f,last_name:l}}});if(error)toast(error.message);else{toast(data.session?'ثبت‌نام شد.':'ثبت‌نام انجام شد؛ ایمیل را تأیید و وارد شوید.');if(data.session)closeSh()}}
+if(regMode){const f=$('fn').value.trim(),l=$('ln').value.trim(),rv=toEn($('rf').value||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(!f||!l)return toast('نام و نام خانوادگی را وارد کنید.'),false;if(pw.length<6)return toast('رمز عبور حداقل 6 حرف باشد.'),false;
+lsSet('hx_new','1');const{data,error}=await sb.auth.signUp({email:m,password:pw,options:{data:{first_name:f,last_name:l,ref_code:rv}}});if(error){lsDel('hx_new');toast(error.message)}else{toast(data.session?'ثبت‌نام شد.':'ثبت‌نام انجام شد؛ ایمیل را تأیید و وارد شوید.');if(data.session)closeSh()}}
 else{const{error}=await sb.auth.signInWithPassword({email:m,password:pw});if(error)toast('ایمیل یا رمز درست نیست.');else closeSh()}return false}
 function mi(ic,tx,fn,cls,href){return(href?'<a class="mi '+(cls||'')+'" href="'+href+'" target="_blank" rel="noopener">':'<button class="mi '+(cls||'')+'" onclick="'+fn+'">')+'<i>'+ic+'</i>'+tx+'<s>‹</s>'+(href?'</a>':'</button>')}
 function prof(){if(!me)return login();
 $('dr').innerHTML='<div class="dh"><button class="dx" onclick="closeDr()" aria-label="بستن">✕</button><div class="dl">'+(S.icon_logo?'<img src="'+S.icon_logo.replace(/"/g,'')+'" alt="">':'📈')+'</div><div class="dn"><b>'+clean(fullName()||'کاربر هریوا')+'</b><small>'+clean((me.email||'').replace('@phone.hariwa-exchange.app',''))+'</small></div></div>'+
-mi('👤','پروفایل من','openProfile()')+mi('🛡️','تغییر پین کد','openPin()')+mi('🔒','تغییر رمز عبور','openPw()')+mi('ℹ️','درباره ما','openAbout()')+mi('🎧','پشتیبانی','openSupport()')+
+mi('👤','پروفایل من','openProfile()')+mi('🎁','دعوت و کسب درآمد',"closeDr();go('rates')")+(isApp()?'':mi('📲','نصب برنامه','installApp()'))+mi('🛡️','تغییر پین کد','openPin()')+mi('🔒','تغییر رمز عبور','openPw()')+mi('ℹ️','درباره ما','openAbout()')+mi('🎧','پشتیبانی','openSupport()')+
 mi('💬','کانال واتساپ','',"wa",WA)+mi('✈️','کانال تلگرام','',"tg",TG)+
 '<button class="mi out" onclick="doLogout()"><i>🚪</i>خروج از حساب</button>';
 $('ov').classList.add('on');$('dr').classList.add('on')}
 function closeDr(){$('dr').classList.remove('on');$('ov').classList.remove('on')}
-async function doLogout(){closeDr();await sb.auth.signOut()}
+async function doLogout(){closeDr();closePg();await sb.auth.signOut()}
 function openProfile(){closeDr();const d=md();sh('<h4>پروفایل من</h4><label>نام</label><input id="pf1" class="fa" value="'+clean(d.first_name)+'"><label>نام خانوادگی</label><input id="pf2" class="fa" value="'+clean(d.last_name)+'"><label>ایمیل</label><input value="'+clean((me.email||'').replace('@phone.hariwa-exchange.app',''))+'" disabled><label>شماره واتساپ (اختیاری)</label><input id="wa" value="'+clean(d.whatsapp)+'"><label>آیدی تلگرام (اختیاری)</label><input id="tg" value="'+clean(d.telegram)+'"><button class="btn g" style="width:100%" onclick="saveP()">ذخیره تغییرات</button>')}
 async function saveP(){const{data,error}=await sb.auth.updateUser({data:{first_name:$('pf1').value.trim(),last_name:$('pf2').value.trim(),whatsapp:$('wa').value.trim(),telegram:$('tg').value.trim()}});if(error)return toast(error.message);me=data.user;setHead();toast('ذخیره شد.')}
 function openPw(){closeDr();sh('<h4>تغییر رمز عبور</h4><label>رمز عبور قبلی</label><input id="o1" type="password"><label>رمز عبور جدید</label><input id="n1" type="password"><label>تکرار رمز عبور جدید</label><input id="n2" type="password"><button class="btn g" style="width:100%" onclick="chPw()">تغییر رمز عبور</button>')}
 async function chPw(){const o=$('o1').value,a=$('n1').value,b=$('n2').value;if(!o)return toast('رمز قبلی را وارد کنید.');if(a.length<6)return toast('رمز جدید حداقل 6 حرف باشد.');if(a!==b)return toast('رمز جدید و تکرار آن یکسان نیست.');
 const c=await sb.auth.signInWithPassword({email:me.email,password:o});if(c.error)return toast('رمز عبور قبلی درست نیست.');
 const{error}=await sb.auth.updateUser({password:a});if(error)return toast(error.message);toast('رمز عبور تغییر کرد.');closeSh()}
-async function openPin(){closeDr();const{data,error}=await sb.rpc('has_pin');if(error)return toast('بخش پین کد هنوز فعال نشده است.');
+async function openPin(){closeDr();const{data,error}=await sb.rpc('pin_has');if(error)return toast('بخش پین کد هنوز فعال نشده است.');
 sh('<h4>'+(data?'تغییر پین کد':'تعیین پین کد')+'</h4>'+(data?'<label>پین کد قبلی</label><input id="p0" type="password" inputmode="numeric" maxlength="6">':'')+'<label>پین کد جدید (4 تا 6 رقم)</label><input id="p1" type="password" inputmode="numeric" maxlength="6"><label>تکرار پین کد جدید</label><input id="p2" type="password" inputmode="numeric" maxlength="6"><button class="btn g" style="width:100%" onclick="chPin('+(data?1:0)+')">'+(data?'تغییر پین کد':'ثبت پین کد')+'</button>')}
 async function chPin(has){const o=has?toEn($('p0').value):null,a=toEn($('p1').value),b=toEn($('p2').value);if(!/^\d{4,6}$/.test(a))return toast('پین کد باید 4 تا 6 رقم باشد.');if(a!==b)return toast('پین کد جدید و تکرار آن یکسان نیست.');
-const{error}=await sb.rpc('set_pin',{p_old:o,p_new:a});if(error)return toast(/wrong_pin/.test(error.message)?'پین کد قبلی درست نیست.':/bad_pin/.test(error.message)?'پین کد معتبر نیست.':error.message);toast('پین کد ذخیره شد.');closeSh()}
+const{data,error}=await sb.rpc('pin_set',{p_old:o,p_new:a});if(error)return toast('خطا در ارتباط.');if(data!='ok')return toast(ER[data]||'خطا.');toast('پین کد ذخیره شد.');closeSh()}
 function openAbout(){closeDr();sh('<h4>درباره ما</h4><p>HARIWA EXCHANGE؛ صرافی خرید و فروش تتر و حواله افغانستان.</p><p style="color:#5d7384">ایمیل: '+clean(S.support_email||'hariwaexchange@outlook.com')+'</p>')}
 function openSupport(){closeDr();const w=clean(S.whatsapp||'93728893146');sh('<h4>پشتیبانی</h4><a class="btn g" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/'+w+'" target="_blank" rel="noopener">گفتگو در واتساپ</a><p style="color:#5d7384;direction:ltr;text-align:center">'+clean(S.support_email||'hariwaexchange@outlook.com')+'</p>')}
+/* ---------- نصب برنامه ---------- */
+function installApp(){closeDr();if(DP){closeSh();DP.prompt();DP.userChoice.then(()=>{DP=null});return}
+if(isApp())return toast('برنامه از قبل نصب شده است.');
+sh('<h4>📲 نصب برنامه</h4><p style="font-size:13px">در Chrome: منوی ⋮ بالای صفحه را بزنید و «نصب برنامه» یا «افزودن به صفحه اصلی» را انتخاب کنید.</p><p style="font-size:13px">در آیفون (Safari): دکمه اشتراک‌گذاری را بزنید و «Add to Home Screen» را انتخاب کنید.</p>')}
+function offerInstall(){if(isApp())return;sh('<h4>📲 نصب برنامه هریوا</h4><p style="font-size:13px">برنامه را روی گوشی نصب کنید تا سریع‌تر وارد شوید.</p><button class="btn g" style="width:100%" onclick="installApp()">نصب برنامه</button><button class="btn" style="width:100%;margin-top:8px;background:#eef3f6" onclick="closeSh()">بعداً</button>')}
+/* ---------- رفرال ---------- */
+async function applyRef(){const c=md().ref_code;if(!c||!me)return;const k='hx_rf_'+me.id;if(lsGet(k))return;try{const{error}=await sb.rpc('ref_apply',{p_code:c});if(!error)lsSet(k,'1')}catch(e){}}
+async function openRef(){const{data,error}=await sb.rpc('ref_info');if(error||!data||data.error)return toast('بخش دعوت هنوز فعال نشده است.');
+const link=location.origin+location.pathname+'?ref='+data.code,txt='با کد دعوت من در صرافی هریوا ثبت‌نام کنید: '+data.code+'\n'+link;
+pg('دعوت و کسب درآمد','<div class="cr"><h3>دوستانتان را دعوت کنید</h3><p style="font-size:13px">دوستانتان را با کد دعوت خودتان به هریوا بیاورید. از هر معامله تکمیل‌شده آن‌ها، '+fa(data.percent,0)+' درصد کارمزد هریوا به کیف پول شما اضافه می‌شود.</p><ul class="ul"><li>کد دعوت یا لینک خودتان را برای دوستانتان بفرستید.</li><li>دوستتان هنگام ثبت‌نام کد را وارد می‌کند.</li><li>بعد از هر معامله تکمیل‌شده او، سهم شما خودکار به کیف پولتان می‌آید.</li><li>تعداد دعوت‌شده‌ها و درآمدتان را همین‌جا می‌بینید.</li></ul></div><div class="cr"><h3>کد دعوت شما</h3><div class="ab"><div class="v" style="font-size:22px;text-align:center;letter-spacing:2px">'+esc(data.code)+'</div></div><div class="row"><button class="btn g" data-v="'+esc(data.code)+'" onclick="cp(this.dataset.v)">کپی کد</button><button class="btn g" data-v="'+esc(link)+'" onclick="cp(this.dataset.v)">کپی لینک</button></div><a class="btn o" style="display:block;text-align:center;text-decoration:none;color:var(--ink);border-color:#cbd6dd;margin-top:8px" href="https://wa.me/?text='+encodeURIComponent(txt)+'" target="_blank" rel="noopener">ارسال در واتساپ</a><div class="sm" style="margin-top:8px"><div><span>تعداد دعوت‌شده‌ها</span><b>'+fa(data.count,0)+'</b></div><div><span>درآمد شما</span><b>'+fa(data.earned)+' AFN</b></div></div></div>'+(data.has_ref?'':'<div class="cr"><h3>کد دعوت دوستتان را دارید؟</h3><input id="rc2" placeholder="کد دعوت"><button class="btn g" style="width:100%" onclick="enterRef()">ثبت کد</button><div class="nt" style="margin-top:6px">فقط قبل از اولین سفارش می‌توانید کد دعوت بزنید.</div></div>'))}
+async function enterRef(){const c=toEn($('rc2').value).trim();if(!c)return toast('کد را بنویسید.');const{data,error}=await sb.rpc('ref_apply',{p_code:c});if(error)return toast('خطا در ارتباط.');
+const M={ok:'کد ثبت شد.',already:'قبلاً کد دعوت ثبت کرده‌اید.',late:'فقط قبل از اولین سفارش می‌توان کد دعوت زد.',bad_code:'کد دعوت درست نیست.',self:'کد خودتان را نمی‌توانید بزنید.',loop:'این کد قابل ثبت نیست.',auth:'ابتدا وارد شوید.'};toast(M[data]||'انجام نشد.');if(data=='ok')openRef()}
+/* ---------- ابزارهای صفحه ---------- */
+function pg(t,h,back){$('pg').innerHTML='<div class="w"><div class="ph"><button class="bk" onclick="'+(back||'closePg()')+'" aria-label="بازگشت">›</button><h2>'+t+'</h2></div>'+h+'</div>';$('pg').classList.add('on');$('pg').scrollTop=0}
+function closePg(){$('pg').classList.remove('on')}
+function opt(o,sel){return Object.entries(o).map(([k,v])=>'<option value="'+k+'"'+(k==sel?' selected':'')+'>'+v+'</option>').join('')}
+function cp(v){const f=()=>toast('کپی شد.');if(navigator.clipboard)navigator.clipboard.writeText(v).then(f,()=>toast('کپی نشد.'));else{const t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();try{document.execCommand('copy');f()}catch(e){toast('کپی نشد.')}t.remove()}}
+function ab(l,v,q){if(!v)return '<div class="ab"><b>'+l+'</b><div style="font-size:12px;color:var(--m)">هنوز توسط مدیریت ثبت نشده است.</div></div>';const u=S['icon_qr_'+q];return '<div class="ab"><b>'+l+'</b><div class="v">'+esc(v)+'</div><button class="btn g" style="margin-top:6px" data-v="'+esc(v)+'" onclick="cp(this.dataset.v)">کپی</button>'+(u?'<img src="'+esc(u)+'" alt="QR">':'')+'</div>'}
+const warn=()=>'<div class="wr">⚠️ لطفاً شبکه و آدرس دریافت را با دقت بررسی کنید. ارسال تتر به آدرس یا شبکه اشتباه ممکن است باعث از دست رفتن غیرقابل برگشت دارایی شما شود.</div>';
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+function shrinkJ(f,max){return new Promise((res,rej)=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error('تصویر')),'image/jpeg',.82);URL.revokeObjectURL(u)};i.onerror=()=>rej(new Error('فایل تصویر معتبر نیست.'));i.src=u})}
+function pickFile(id){const f=$(id).files[0];if(f&&(!/^image\//.test(f.type)||f.size>15e6)){toast('فقط عکس تا 15 مگابایت.');return null}return f||null}
+/* ---------- پین کد و ثبت ---------- */
+let PCB=null;
+async function withPin(fn){PCB=fn;const{data,error}=await sb.rpc('pin_has');if(error)return toast('خطا در ارتباط.');
+if(!data)sh('<h4>تعیین پین کد</h4><p style="font-size:13px">برای ثبت سفارش باید یک پین کد 4 تا 6 رقمی بسازید.</p><input id="np1" type="password" inputmode="numeric" maxlength="6" placeholder="پین کد"><input id="np2" type="password" inputmode="numeric" maxlength="6" placeholder="تکرار پین کد"><button class="btn g" id="pgo" style="width:100%" onclick="mkPin()">ثبت پین و ادامه</button>');
+else sh('<h4>پین کد</h4><p style="font-size:13px">برای ثبت نهایی، پین کد خود را وارد کنید.</p><input id="pq" type="password" inputmode="numeric" maxlength="6" placeholder="پین کد"><button class="btn g" id="pgo" style="width:100%" onclick="okPin()">تأیید و ثبت</button>')}
+async function mkPin(){const a=toEn($('np1').value),b=toEn($('np2').value);if(!/^\d{4,6}$/.test(a))return toast(ER.bad_pin);if(a!==b)return toast('پین کد و تکرار آن یکسان نیست.');
+const{data,error}=await sb.rpc('pin_set',{p_old:null,p_new:a});if(error||data!='ok')return toast(ER[data]||'خطا در ثبت پین.');PCB(a)}
+function okPin(){const p=toEn($('pq').value);if(!p)return toast('پین کد را بنویسید.');PCB(p)}
+async function runReq(pin){const b=$('pgo');if(b)b.disabled=true;
+try{if(F.mode!='wallet'&&F.file&&!F.rc){const blob=await shrinkJ(F.file,1600);const path=me.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
+const{error}=await sb.storage.from('receipts').upload(path,blob,{contentType:'image/jpeg'});if(error)throw new Error('آپلود رسید ناموفق بود.');F.rc=path}
+const p=Object.assign({},F.p,{receipt:F.mode=='wallet'?'':(F.rc||''),idem:F.idem});
+const{data,error}=await sb.rpc('req_create',{p:p,p_pin:pin});if(error)throw new Error('خطا در ارتباط.');
+if(data.error){toast(ER[data.error]||data.error);if(!/pin|locked/.test(data.error))closeSh();return}
+closeSh();loadBal();done(data.code)}catch(e){toast(e.message)}finally{if(b)b.disabled=false}}
+function done(code){pg('ثبت شد','<div class="cr" style="text-align:center"><div style="font-size:46px">✅</div><h3>درخواست شما ثبت شد</h3><p>شماره پیگیری</p><div style="font-size:20px;font-weight:800;direction:ltr">'+esc(code)+'</div><p style="font-size:13px">وضعیت: در انتظار بررسی مدیریت</p><button class="btn g" style="width:100%" onclick="openTx()">مشاهده تراکنش‌ها</button></div>')}
+/* ---------- کیف پول ---------- */
+async function openWallet(){await loadBal();const{data}=await sb.from('wlog').select('*').eq('user_id',me.id).order('at',{ascending:false}).limit(30);
+pg('کیف پول','<div class="wal" style="display:block"><div style="font-size:13px">موجودی شما</div><div class="big">'+fa(BAL)+' AFN</div><div class="row"><button class="btn g" onclick="openTopup()">شارژ کیف پول</button><button class="btn o" onclick="openWd()">برداشت</button></div></div><div class="cr"><h3>سوابق کیف پول</h3>'+((data||[]).length?data.map(x=>'<div class="cx"><div style="flex:1;font-size:13px">'+esc(x.why)+'<br><small style="color:var(--m)">'+dt(x.at)+'</small></div><div class="cv" style="color:'+(x.delta<0?'#e03b3b':'#1a9a73')+'">'+(x.delta>0?'+':'')+fa(x.delta)+'</div></div>').join(''):'<p style="color:var(--m)">هنوز سابقه‌ای نیست.</p>')+'</div>')}
+function openTopup(){pg('شارژ کیف پول','<div class="cr"><h3>روش شارژ را انتخاب کنید</h3><button class="btn g" style="width:100%;margin:6px 0" onclick="depUsdt()">واریز تتر</button><button class="btn g" style="width:100%" onclick="depAfn()">واریز افغانی</button></div>','openWallet()')}
+function depUsdt(n){F={kind:'dep_usdt',idem:uid(),network:n||'BEP20',mode:'direct'};const nk=NA[F.network];
+pg('واریز تتر','<div class="cr"><label>شبکه</label><select onchange="depUsdt(this.value)">'+opt(NW,F.network)+'</select>'+ab(NW[F.network]+' هریوا',S[nk[0]],nk[1])+warn()+'<label>مقدار تتر ارسال‌شده</label><input id="am" inputmode="decimal"><label>شناسه تراکنش (TXID)</label><input id="tx"><label>رسید یا تصویر تراکنش</label><input type="file" id="rc" accept="image/*"><div class="wr" style="background:#e8f8ec;color:#0a5a2e">مبلغ معادل بعد از تأیید مدیریت، با نرخ روز به کیف پول اضافه می‌شود.</div><button class="btn g" style="width:100%" onclick="subDepU()">ثبت درخواست</button></div>','openTopup()')}
+function subDepU(){const u=num($('am').value),t=$('tx').value.trim();if(!(u>0))return toast('مقدار تتر را بنویسید.');if(!t)return toast('شناسه تراکنش را بنویسید.');F.file=pickFile('rc');if(!F.file)return toast('رسید را آپلود کنید.');F.p={kind:'dep_usdt',usdt:u,network:F.network,txid:t,mode:'direct'};withPin(runReq)}
+function depAfn(){F={kind:'dep_afn',idem:uid(),mode:'direct'};
+pg('واریز افغانی','<div class="cr">'+(S.pay_account_name?'<div class="ab"><b>نام صاحب حساب</b><div class="v">'+esc(S.pay_account_name)+'</div></div>':'')+ab('شماره حساب‌پی',S.hesabpay,'hesabpay')+'<label>مبلغ واریز (افغانی)</label><input id="am" inputmode="decimal"><label>تاریخ و ساعت واریز</label><input type="datetime-local" id="pd"><label>شناسه تراکنش</label><input id="tx"><label>رسید پرداخت</label><input type="file" id="rc" accept="image/*"><label>توضیحات (اختیاری)</label><textarea id="nt"></textarea><button class="btn g" style="width:100%" onclick="subDepA()">ثبت درخواست</button></div>','openTopup()')}
+function subDepA(){const a=num($('am').value),t=$('tx').value.trim(),d=$('pd').value;if(!(a>0))return toast('مبلغ را بنویسید.');if(!d)return toast('تاریخ و ساعت واریز را بنویسید.');if(!t)return toast('شناسه تراکنش را بنویسید.');F.file=pickFile('rc');if(!F.file)return toast('رسید را آپلود کنید.');
+F.p={kind:'dep_afn',afn:a,txid:t,paid_at:new Date(d).toISOString(),note:$('nt').value.trim(),mode:'direct'};withPin(runReq)}
+/* ---------- برداشت ---------- */
+function openWd(){pg('برداشت از کیف پول','<div class="cr"><h3>روش برداشت</h3><div style="font-size:13px;margin-bottom:6px">موجودی شما: '+fa(BAL)+' AFN</div><button class="btn g" style="width:100%;margin:6px 0" onclick="wdAfn()">برداشت افغانی (حساب‌پی)</button><button class="btn g" style="width:100%" onclick="wdUsdt()">برداشت تتر</button></div>','openWallet()')}
+function wdAfn(){F={kind:'wd_afn',idem:uid(),mode:'wallet'};
+pg('برداشت افغانی','<div class="cr"><div class="wr" style="background:#e8f8ec;color:#0a5a2e">موجودی شما: '+fa(BAL)+' AFN. مبلغ بعد از ثبت از کیف پول کسر می‌شود و بعد از پرداخت مدیریت به حساب‌پی شما، سفارش تکمیل می‌شود. اگر رد شود، مبلغ برمی‌گردد.</div><label>مبلغ برداشت (افغانی)</label><input id="am" inputmode="decimal"><label>شماره حساب‌پی شما</label><input id="ad"><label>نام صاحب حساب</label><input id="rn" class="fa"><button class="btn g" style="width:100%" onclick="subWdA()">ثبت درخواست برداشت</button></div>','openWd()')}
+function subWdA(){const a=num($('am').value),ad=$('ad').value.trim(),rn=$('rn').value.trim(),mn=parseFloat(S.min_afn)||1;
+if(a<mn)return toast('حداقل مبلغ '+fa(mn,0)+' افغانی است.');if(a>BAL)return toast(ER.insufficient);if(ad.length<3)return toast('شماره حساب‌پی را بنویسید.');if(!rn)return toast('نام صاحب حساب را بنویسید.');
+F.p={kind:'wd_afn',afn:a,addr:ad,rname:rn,mode:'wallet'};withPin(runReq)}
+function wdFee(n){if(n=='BINANCE')return 0;const v=parseFloat(S[n=='BEP20'?'wd_fee_bep20':'wd_fee_trc20']);if(isNaN(v))return null;const x=parseFloat(S.wd_extra_fee);return v+(isNaN(x)?0.2:x)}
+function wdUsdt(n){F={kind:'wd_usdt',idem:uid(),mode:'wallet',network:n||'BINANCE'};const fe=wdFee(F.network);
+pg('برداشت تتر','<div class="cr"><div class="wr" style="background:#e8f8ec;color:#0a5a2e">موجودی شما: '+fa(BAL)+' AFN. مبلغ تتر با نرخ فروش هریوا از کیف پول کسر می‌شود.</div><label>روش دریافت</label><select onchange="wdUsdt(this.value)">'+opt(NW,F.network)+'</select><label>'+(F.network=='BINANCE'?'آیدی بایننس شما':'آدرس کیف پول شما ('+F.network+')')+'</label><input id="ad"><label>مقدار تتر که می‌خواهید دریافت کنید</label><input id="am" inputmode="decimal" oninput="calcWd()">'+
+'<div class="sm"><div><span>کارمزد شبکه</span><b>'+(fe===null?'ثبت نشده':(fe?fa(fe)+' USDT':'بدون کارمزد'))+'</b></div><div><span>مجموع کسر از کیف پول</span><b id="wt">–</b></div></div>'+
+(F.network=='BINANCE'?'<div class="wr" style="background:#eef6ff;color:#0a2f6a">برداشت با آیدی بایننس بدون کارمزد است.</div>':'')+(fe===null?'<div class="wr">کارمزد این شبکه هنوز توسط مدیریت ثبت نشده است. شبکه دیگری را انتخاب کنید.</div>':'')+warn()+
+'<button class="btn g" style="width:100%" '+(fe===null?'disabled':'')+' onclick="subWdU()">ثبت درخواست برداشت</button></div>','openWd()')}
+function calcWd(){const fe=wdFee(F.network);if(fe===null)return;const r=parseFloat(S.usdt_sell_rate)||0;$('wt').textContent=fa((num($('am').value)+fe)*r)+' AFN'}
+function subWdU(){const v=num($('am').value),ad=$('ad').value.trim(),fe=wdFee(F.network),l=lim(),r=parseFloat(S.usdt_sell_rate)||0;
+if(fe===null)return toast(ER.no_fee);if(!(r>0))return toast(ER.no_rate);if(v<l[0]||v>l[1])return toast('مقدار باید از '+fa(l[0],0)+' تا '+fa(l[1],0)+' تتر باشد.');if(ad.length<3)return toast(ER.need_addr);if((v+fe)*r>BAL)return toast(ER.insufficient);
+F.p={kind:'wd_usdt',usdt:v,network:F.network,addr:ad,mode:'wallet'};withPin(runReq)}
+/* ---------- خرید، فروش، حواله (چندمرحله‌ای) ---------- */
+const TTL={buy:'خرید تتر',sell:'فروش تتر',hawala_try:'حواله لیر',hawala_usdt:'حواله تتر'};
+const rate=k=>parseFloat(k=='buy'?S.usdt_sell_rate:S.usdt_buy_rate)||0;
+const lim=()=>[parseFloat(S.min_usdt)||1,parseFloat(S.max_usdt)||10000];
+function estAfn(){const k=F.kind;if(k=='hawala_try')return Math.round((F.try||0)/1000*(parseFloat(S.hawala_rate_per_1000)||0)*100)/100;if(k=='sell')return Math.round((F.usdt||0)*rate('sell')*100)/100;return Math.round((F.usdt||0)*(parseFloat(S.usdt_sell_rate)||0)*100)/100}
+const prog=(n,t)=>'<div class="stp">'+Array.from({length:t},(_,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</div>';
+const nb=t=>'<button class="btn g" style="width:100%;margin-top:8px" onclick="NXT()">'+(t||'ادامه')+'</button>';
+function wiz(k){F={kind:k,idem:uid(),step:1,mode:'direct',network:k=='buy'?'BINANCE':'BEP20'};W()}
+function W(){const st=STEPS[F.kind][F.step-1];pg(TTL[F.kind],'<div class="cr">'+prog(F.step,4)+st.h()+'</div>','wback()');if(st.a)st.a()}
+function wback(){if(F.step>1){F.step--;W()}else closePg()}
+function NXT(){const st=STEPS[F.kind][F.step-1];if(st.n()!==false){F.step++;W()}}
+function calc(){$('tot').textContent=fa(num($('am').value)*rate(F.kind))+' AFN'}
+function nwSet(v){F.addr='';F.network=v;W()}
+function mdSet(v){F.mode=v;W()}
+const S1={h:()=>{const l=lim();return '<h3>'+(F.kind=='buy'?'خرید':'فروش')+' تتر: مقدار</h3><label>مقدار تتر ('+fa(l[0],0)+' تا '+fa(l[1],0)+')</label><input id="am" inputmode="decimal" value="'+(F.usdt||'')+'" oninput="calc()"><div class="sm"><div><span>نرخ هر تتر</span><b>'+(rate(F.kind)?fa(rate(F.kind))+' AFN':'ثبت نشده')+'</b></div><div><span>مبلغ نهایی</span><b id="tot">–</b></div></div>'+nb()},
+a:()=>calc(),
+n:()=>{const v=num($('am').value),l=lim();if(!(rate(F.kind)>0))return toast(ER.no_rate),false;if(v<l[0]||v>l[1])return toast('مقدار باید از '+fa(l[0],0)+' تا '+fa(l[1],0)+' تتر باشد.'),false;F.usdt=v;return true}};
+const B2={h:()=>'<h3>مشخصات دریافت تتر</h3><label>روش دریافت</label><select onchange="nwSet(this.value)">'+opt(NW,F.network)+'</select><label>'+(F.network=='BINANCE'?'آیدی بایننس شما':'آدرس کیف پول شما ('+F.network+')')+'</label><input id="ad" value="'+esc(F.addr||'')+'">'+warn()+'<div class="wr">شبکه BEP20 معمولاً کارمزد کمتری دارد؛ اما مطمئن شوید کیف پول یا صرافی مقصد از آن پشتیبانی می‌کند.</div>'+nb(),
+n:()=>{const a=$('ad').value.trim();if(a.length<3)return toast(ER.need_addr),false;F.addr=a;return true}};
+function directBox(){return '<div class="wr" style="background:#eef6ff;color:#0a2f6a">مبلغ را به حساب زیر واریز کنید و بعد اطلاعات واریز و رسید را وارد کنید.</div>'+(S.pay_account_name?'<div class="ab"><b>نام صاحب حساب</b><div class="v">'+esc(S.pay_account_name)+'</div></div>':'')+ab('شماره حساب‌پی',S.hesabpay,'hesabpay')+'<label>تاریخ و ساعت واریز</label><input type="datetime-local" id="pd" value="'+esc(F.pd||'')+'"><label>شماره تراکنش</label><input id="tx" value="'+esc(F.txid||'')+'"><label>رسید پرداخت</label><input type="file" id="rc" accept="image/*"><label>توضیحات (اختیاری)</label><textarea id="nt">'+esc(F.note||'')+'</textarea>'}
+const PAY={h:()=>'<h3>روش پرداخت</h3><label>روش پرداخت</label><select onchange="mdSet(this.value)"><option value="direct"'+(F.mode=='direct'?' selected':'')+'>پرداخت مستقیم از حساب‌پی</option><option value="wallet"'+(F.mode=='wallet'?' selected':'')+'>پرداخت از کیف پول هریوا</option></select>'+(F.mode=='wallet'?'<div class="wr" style="background:#e8f8ec;color:#0a5a2e">موجودی شما: '+fa(BAL)+' AFN | مبلغ تقریبی سفارش: '+fa(estAfn())+' AFN</div><label>توضیحات (اختیاری)</label><textarea id="nt">'+esc(F.note||'')+'</textarea>':directBox())+nb(),
+n:()=>{if(F.mode=='wallet'){if(BAL<estAfn())return toast(ER.insufficient),false;F.note=$('nt').value.trim();F.file=null;return true}
+const t=$('tx').value.trim(),f=pickFile('rc')||F.file;if(!t)return toast(ER.need_txid),false;if(!f)return toast(ER.need_receipt),false;F.txid=t;F.file=f;F.pd=$('pd').value;F.paid_at=F.pd?new Date(F.pd).toISOString():'';F.note=$('nt').value.trim();return true}};
+const L2={h:()=>'<h3>ارسال تتر به هریوا</h3><div class="wr" style="background:#eef6ff;color:#0a2f6a">تتر را به یکی از موارد زیر بفرستید. شبکه را درست انتخاب کنید.</div>'+Object.entries(NA).map(([k,v])=>ab(NW[k],S[v[0]],v[1])).join('')+warn()+nb(),n:()=>true};
+const L3={h:()=>'<h3>اطلاعات ارسال و دریافت افغانی</h3><label>شبکه‌ای که با آن فرستادید</label><select id="nw">'+opt(NW,F.network)+'</select><label>مقدار تتر ارسالی</label><input id="am" inputmode="decimal" value="'+(F.usdt||'')+'"><label>شناسه تراکنش</label><input id="tx" value="'+esc(F.txid||'')+'"><label>تاریخ و ساعت ارسال</label><input type="datetime-local" id="pd" value="'+esc(F.pd||'')+'"><label>مشخصات حساب دریافت افغانی شما</label><textarea id="ad">'+esc(F.addr||'')+'</textarea><label>رسید تراکنش</label><input type="file" id="rc" accept="image/*"><label>توضیحات (اختیاری)</label><textarea id="nt">'+esc(F.note||'')+'</textarea>'+nb(),
+n:()=>{const v=num($('am').value),l=lim(),t=$('tx').value.trim(),a=$('ad').value.trim(),f=pickFile('rc')||F.file;if(v<l[0]||v>l[1])return toast('مقدار باید از '+fa(l[0],0)+' تا '+fa(l[1],0)+' تتر باشد.'),false;if(!t)return toast(ER.need_txid),false;if(a.length<5)return toast('مشخصات حساب دریافت افغانی را بنویسید.'),false;if(!f)return toast(ER.need_receipt),false;
+F.network=$('nw').value;F.usdt=v;F.txid=t;F.addr=a;F.file=f;F.pd=$('pd').value;F.paid_at=F.pd?new Date(F.pd).toISOString():'';F.note=$('nt').value.trim();return true}};
+let AG=[];
+async function hwStart(t){F={kind:'hawala_'+t,idem:uid(),step:1,mode:'direct'};const{data,error}=await sb.from('agents').select('id,province,address').eq('active',true).order('id');if(error)return toast(error.message);AG=data||[];W()}
+function openHawala(){pg('حواله افغانستان','<div class="cr"><h3>نوع حواله را انتخاب کنید</h3><button class="btn g" style="width:100%;margin:6px 0" onclick="hwStart(\'try\')">حواله لیر</button><button class="btn g" style="width:100%" onclick="hwStart(\'usdt\')">حواله تتر</button></div>')}
+function hwList(q){q=(q||'').trim().toLowerCase();const L=AG.filter(a=>(a.province+' '+a.address).toLowerCase().includes(q));$('agl').innerHTML=L.length?L.map(a=>'<div class="xc ag" style="box-shadow:none;border:1px solid #e3eaef;'+(F.agent==a.id?'outline:2px solid #1fbf6b':'')+'" onclick="pickAg('+a.id+')"><div class="tx"><b>'+esc(a.province)+'</b><p>'+esc(a.address)+'</p></div><span>'+(F.agent==a.id?'✓':'‹')+'</span></div>').join(''):'<p style="color:var(--m)">نمایندگی‌ای پیدا نشد.</p>'}
+function pickAg(id){F.agent=id;hwList($('hq').value)}
+const H1={h:()=>'<h3>انتخاب نمایندگی</h3><input id="hq" class="fa" placeholder="جستجوی ولایت یا ولسوالی" oninput="hwList(this.value)"><div id="agl"></div>'+nb(),a:()=>hwList(''),n:()=>{if(!F.agent)return toast('یک نمایندگی را انتخاب کنید.'),false;return true}};
+const H2={h:()=>'<h3>مشخصات حواله</h3><label>نام فرستنده</label><input id="sn" class="fa" value="'+esc(F.sname||'')+'"><label>نام گیرنده</label><input id="rn" class="fa" value="'+esc(F.rname||'')+'"><label>شماره تماس گیرنده</label><input id="rp" value="'+esc(F.rphone||'')+'"><label>'+(F.kind=='hawala_try'?'مبلغ حواله (لیر)':'مقدار تتر')+'</label><input id="am" inputmode="decimal" value="'+(F.kind=='hawala_try'?(F.try||''):(F.usdt||''))+'">'+nb(),
+n:()=>{const s=$('sn').value.trim(),r=$('rn').value.trim(),p=$('rp').value.trim(),v=num($('am').value);if(!s||!r||!p)return toast('مشخصات فرستنده و گیرنده را کامل کنید.'),false;if(!(v>0))return toast('مبلغ را بنویسید.'),false;
+if(F.kind=='hawala_try')F.try=v;else{const l=lim();if(v<l[0]||v>l[1])return toast('مقدار باید از '+fa(l[0],0)+' تا '+fa(l[1],0)+' تتر باشد.'),false;F.usdt=v}F.sname=s;F.rname=r;F.rphone=p;return true}};
+function buildP(){const k=F.kind,p={kind:k,mode:F.mode||'direct',note:F.note||'',txid:F.txid||'',paid_at:F.paid_at||'',network:F.network||'',addr:F.addr||''};
+if(k=='hawala_try')p.try=F.try;else p.usdt=F.usdt;
+if(k.startsWith('hawala')){p.agent=F.agent;p.sname=F.sname;p.rname=F.rname;p.rphone=F.rphone;p.network='';p.addr=''}return p}
+const SUM={h:()=>{const k=F.kind,R=[['نوع',KD[k]]];
+if(k=='hawala_try')R.push(['مبلغ',fa(F.try)+' لیر']);else R.push(['مقدار',fa(F.usdt)+' USDT']);
+R.push(['مبلغ تقریبی',fa(estAfn())+' AFN']);
+if(k=='buy'){R.push(['روش دریافت',NW[F.network]]);R.push(['آدرس/آیدی دریافت',F.addr])}
+if(k=='sell'){R.push(['شبکه ارسال',NW[F.network]]);R.push(['شناسه تراکنش',F.txid]);R.push(['حساب دریافت افغانی',F.addr])}
+if(k.startsWith('hawala')){const a=AG.find(x=>x.id==F.agent);R.push(['نمایندگی',a?a.province:'']);R.push(['فرستنده',F.sname]);R.push(['گیرنده',F.rname+' '+F.rphone])}
+if(k!='sell')R.push(['روش پرداخت',F.mode=='wallet'?'کیف پول هریوا':'مستقیم از حساب‌پی']);
+if(F.mode!='wallet'&&F.txid&&k!='sell')R.push(['شماره تراکنش',F.txid]);
+return '<h3>خلاصه سفارش</h3><div class="sm">'+R.map(r=>'<div><span>'+r[0]+'</span><b style="max-width:62%;word-break:break-all">'+esc(r[1])+'</b></div>').join('')+'</div><div class="wr">مبلغ نهایی را سیستم با نرخ لحظه ثبت محاسبه می‌کند. بعد از ثبت، پین کد پرسیده می‌شود.</div>'+nb('ثبت سفارش')},
+n:()=>{F.p=buildP();withPin(runReq);return false}};
+const STEPS={buy:[S1,B2,PAY,SUM],sell:[S1,L2,L3,SUM],hawala_try:[H1,H2,PAY,SUM],hawala_usdt:[H1,H2,PAY,SUM]};
+/* ---------- تراکنش‌ها ---------- */
+const stB=s=>'<span style="font-size:11px;padding:2px 8px;border-radius:10px;background:'+({pending:'#fff4e0',paid:'#e1effc',processing:'#e1effc',completed:'#e8f8ec',rejected:'#fde8e8'}[s]||'#eee')+'">'+(ST[s]||s)+'</span>';
+async function openTx(){const{data,error}=await sb.from('reqs').select('id,code,kind,status,afn,usdt,try_amt,created_at').eq('user_id',me.id).order('created_at',{ascending:false}).limit(60);if(error)return toast('بخش تراکنش‌ها هنوز فعال نشده است.');
+pg('تراکنش‌ها',(data||[]).length?data.map(x=>'<div class="xc" onclick="txDet('+x.id+')"><div class="tx"><b>'+KD[x.kind]+'</b><p style="display:block;direction:ltr;text-align:right">'+esc(x.code)+'</p><p style="display:block">'+dt(x.created_at)+'</p></div><div style="text-align:left"><b style="direction:ltr">'+fa(x.afn)+' AFN</b>'+(x.usdt?'<div style="font-size:11px;color:var(--m)">'+fa(x.usdt)+' USDT</div>':'')+(x.try_amt?'<div style="font-size:11px;color:var(--m)">'+fa(x.try_amt)+' لیر</div>':'')+stB(x.status)+'</div></div>').join(''):'<p class="em">هنوز تراکنشی ندارید.</p>')}
+async function txDet(id){const{data:x,error}=await sb.from('reqs').select('*,agents(province,address)').eq('id',id).eq('user_id',me.id).single();if(error||!x)return toast('تراکنش پیدا نشد.');
+const R=[['شماره تراکنش',x.code],['نوع',KD[x.kind]],['وضعیت',ST[x.status]]];
+if(x.usdt)R.push(['مقدار',fa(x.usdt)+' USDT']);if(x.try_amt)R.push(['مبلغ',fa(x.try_amt)+' لیر']);
+if(x.rate)R.push(['نرخ تبدیل',fa(x.rate)]);if(x.fee>0)R.push(['کارمزد شبکه',fa(x.fee)+' USDT']);R.push(['مبلغ نهایی افغانی',fa(x.afn)+' AFN']);
+if(x.network)R.push(['شبکه',NW[x.network]||x.network]);if(x.addr)R.push(['آدرس / حساب',x.addr]);
+R.push(['روش پرداخت',x.mode=='wallet'?'کیف پول':'مستقیم']);if(x.txid)R.push(['شناسه تراکنش',x.txid]);
+if(x.agents)R.push(['نمایندگی',x.agents.province]);if(x.rname)R.push(['گیرنده',x.rname+' '+(x.rphone||'')]);
+if(x.admin_note)R.push(['توضیحات مدیریت',x.admin_note]);
+pg('جزئیات تراکنش','<div class="cr"><div style="text-align:center;font-weight:800;letter-spacing:1px;direction:ltr;font-size:18px">HARIWA <span style="color:var(--g)">EXCHANGE</span></div><div style="text-align:center;font-size:12px;color:var(--m)">'+dt(x.created_at)+(x.paid_at?' | واریز: '+dt(x.paid_at):'')+'</div><div class="sm" style="margin-top:8px">'+R.map(r=>'<div><span>'+r[0]+'</span><b style="max-width:62%;word-break:break-all">'+esc(r[1])+'</b></div>').join('')+'</div>'+(x.receipt?'<button class="btn g" style="width:100%;margin-top:8px" data-p="'+esc(x.receipt)+'" onclick="viewRc(this.dataset.p)">مشاهده رسید</button>':'')+'</div>','openTx()')}
+async function viewRc(p){const{data,error}=await sb.storage.from('receipts').createSignedUrl(p,300);if(error)return toast('رسید باز نشد.');sh('<h4>رسید پرداخت</h4><img src="'+esc(data.signedUrl)+'" style="width:100%;height:auto;margin:0" alt="رسید">')}
+/* ---------- صرافی‌ها ---------- */
+let EX=[],exK='crypto';
+async function openEx(){const{data,error}=await sb.from('exchanges').select('*').eq('active',true).order('sort').order('id');if(error)return toast('بخش صرافی‌ها هنوز فعال نشده است.');EX=data||[];drawEx()}
+function exLogo(x){return okUrl(x.logo)?'<img src="'+esc(x.logo)+'" alt="">':esc(String(x.name||'').slice(0,2))}
+function drawEx(){const L=EX.filter(x=>x.kind==exK);
+pg('صرافی‌ها','<div class="tb"><button class="'+(exK=='crypto'?'on':'')+'" onclick="exK=\'crypto\';drawEx()">صرافی‌های ارز دیجیتال</button><button class="'+(exK=='forex'?'on':'')+'" onclick="exK=\'forex\';drawEx()">بروکرهای فارکس</button></div>'+
+(L.length?L.map(x=>'<div class="xc" onclick="exDet('+x.id+')"><div class="xl">'+exLogo(x)+'</div><div class="tx"><b>'+esc(x.name)+'</b><p>'+esc(x.description)+'</p></div><span>‹</span></div>').join(''):'<p class="em">هنوز موردی ثبت نشده است.</p>'))}
+function exDet(id){const x=EX.find(e=>e.id==id);if(!x)return;const f=String(x.features||'').split('\n').map(s=>s.trim()).filter(Boolean),u=okUrl(x.website);
+sh('<div style="display:flex;gap:12px;align-items:center;margin-bottom:8px"><div class="xl">'+exLogo(x)+'</div><h4 style="margin:0">'+esc(x.name)+'</h4></div>'+(x.description?'<p style="white-space:pre-line">'+esc(x.description)+'</p>':'')+(f.length?'<b>امکانات و ویژگی‌ها</b><ul class="ul">'+f.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>':'')+(x.extra?'<b>اطلاعات اضافی</b><p style="white-space:pre-line;font-size:13px;color:#5d7384">'+esc(x.extra)+'</p>':'')+(u?'<a class="btn g" style="display:block;text-align:center;text-decoration:none" href="'+esc(u)+'" target="_blank" rel="noopener">ورود به وب‌سایت رسمی</a>':''))}
+/* ---------- سیگنال و تحلیل ---------- */
+const CAT={technical:'تحلیل تکنیکال',fundamental:'تحلیل بنیادی',btc:'تحلیل بیت‌کوین',alt:'تحلیل آلت‌کوین‌ها',news:'اخبار ارزهای دیجیتال',signal:'سیگنال‌های معاملاتی'};
+let PO=[],pc='';
+async function openSig(){const{data,error}=await sb.from('posts').select('*').eq('active',true).order('published_at',{ascending:false}).limit(100);if(error)return toast('این بخش هنوز فعال نشده است.');PO=data||[];drawSig()}
+function drawSig(){const L=PO.filter(x=>!pc||x.cat==pc);
+pg('سیگنال و تحلیل','<div class="chips"><button class="'+(pc?'':'on')+'" onclick="pc=\'\';drawSig()">همه</button>'+Object.entries(CAT).map(([k,v])=>'<button class="'+(pc==k?'on':'')+'" onclick="pc=\''+k+'\';drawSig()">'+v+'</button>').join('')+'</div>'+(L.length?L.map(x=>'<div class="cr"><div style="font-size:11px;color:var(--m)">'+CAT[x.cat]+' • '+dt(x.published_at)+'</div><h3 style="margin:4px 0">'+esc(x.title)+'</h3><div style="white-space:pre-line;font-size:13px">'+esc(x.body)+'</div></div>').join(''):'<p class="em">هنوز مطلبی منتشر نشده است.</p>'))}
+/* ---------- رضایت مشتریان ---------- */
+async function openRev(){const{data,error}=await sb.from('reviews').select('name,rating,body,created_at').eq('approved',true).order('created_at',{ascending:false}).limit(50);if(error)return toast('این بخش هنوز فعال نشده است.');
+const L=data||[],av=L.length?L.reduce((a,x)=>a+x.rating,0)/L.length:0;
+pg('رضایت مشتریان','<div class="cr" style="text-align:center"><div style="font-size:30px;font-weight:800">'+(L.length?fa(av,1):'–')+' <span style="color:#f5a623">★</span></div><div style="font-size:12px;color:var(--m)">از '+L.length+' نظر</div></div>'+L.map(x=>'<div class="cr"><b>'+esc(x.name)+'</b> <span style="color:#f5a623">'+stars(x.rating)+'</span><div style="font-size:13px;white-space:pre-line">'+esc(x.body)+'</div></div>').join('')+'<div class="cr"><h3>نظر شما</h3><label>امتیاز</label><select id="rt"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select><label>نظر</label><textarea id="rb"></textarea><button class="btn g" style="width:100%" onclick="sendRev()">ارسال نظر</button><div style="font-size:11px;color:var(--m);margin-top:6px">نظر شما بعد از تأیید مدیریت نمایش داده می‌شود. فقط نام کوچک شما دیده می‌شود.</div></div>')}
+async function sendRev(){const{data,error}=await sb.rpc('review_add',{p_rating:+$('rt').value,p_body:$('rb').value.trim()});if(error)return toast('خطا در ارسال.');
+toast(data=='ok'?'نظر شما ثبت شد و بعد از تأیید نمایش داده می‌شود.':data=='wait'?'روزی یک نظر می‌توانید بفرستید.':'متن نظر را کامل‌تر بنویسید.');if(data=='ok')openRev()}
+/* ---------- راهنما و پشتیبانی ---------- */
+const GD=[['ثبت‌نام و ورود','روی «ثبت‌نام / ورود» بزنید. برای ثبت‌نام نام، نام خانوادگی، ایمیل و رمز عبور را بنویسید. اگر کد دعوت دارید همان‌جا وارد کنید. برای ورود فقط ایمیل و رمز لازم است.'],
+['خرید تتر','از صفحه اول «خرید تتر» را بزنید. مقدار را بنویسید، روش دریافت (آیدی بایننس، BEP20 یا TRC20) و آدرس را بدهید، روش پرداخت را انتخاب کنید، خلاصه را ببینید و با پین کد ثبت کنید.'],
+['فروش تتر','مقدار را بنویسید، تتر را به آدرس هریوا بفرستید، شناسه تراکنش، رسید و مشخصات حساب دریافت افغانی را وارد کنید و ثبت کنید. بعد از تأیید دریافت تتر، افغانی پرداخت می‌شود.'],
+['شارژ کیف پول','در «کیف پول» روی «شارژ» بزنید. واریز تتر یا افغانی را انتخاب کنید، مبلغ را بفرستید، اطلاعات و رسید را وارد کنید. بعد از تأیید مدیریت، موجودی اضافه می‌شود.'],
+['برداشت از کیف پول','در «کیف پول» روی «برداشت» بزنید. برداشت افغانی به حساب‌پی شما انجام می‌شود. برداشت تتر با آیدی بایننس بدون کارمزد است و با شبکه BEP20 یا TRC20 کارمزد شبکه دارد. مبلغ بعد از ثبت از موجودی کسر می‌شود و اگر سفارش رد شود برمی‌گردد.'],
+['استفاده از موجودی','هنگام خرید تتر یا حواله، «پرداخت از کیف پول هریوا» را انتخاب کنید. مبلغ بعد از ثبت از موجودی کسر می‌شود. اگر سفارش رد شود، مبلغ برمی‌گردد.'],
+['حواله','«حواله افغانستان» را بزنید، لیر یا تتر را انتخاب کنید، نمایندگی را پیدا و انتخاب کنید، مشخصات فرستنده و گیرنده و مبلغ را بنویسید، پرداخت و ثبت کنید.'],
+['دعوت و کسب درآمد','در «دعوت و کسب درآمد» کد خودتان را بگیرید و برای دوستانتان بفرستید. از هر معامله تکمیل‌شده آن‌ها، بخشی از کارمزد هریوا به کیف پول شما اضافه می‌شود.'],
+['پیگیری تراکنش‌ها','از منوی پایین «تراکنش‌ها» را بزنید. روی هر مورد بزنید تا جزئیات و رسید را ببینید.'],
+['انتخاب شبکه','BEP20 معمولاً کارمزد کمتری دارد و TRC20 رایج است. مطمئن شوید مقصد از همان شبکه پشتیبانی می‌کند. ارسال به شبکه اشتباه ممکن است باعث از دست رفتن دارایی شود.'],
+['ارتباط با پشتیبانی','از راه‌های پایین همین صفحه با ما در تماس باشید.']];
+function openHelp(){const w=clean(S.whatsapp||'93728893146'),e=clean(S.support_email||'hariwaexchange@outlook.com');
+pg('راهنما و پشتیبانی','<div class="cr"><h3>راهنمای استفاده</h3>'+GD.map(g=>'<details><summary>'+g[0]+'</summary><p>'+g[1]+'</p></details>').join('')+'</div><div class="cr"><h3>تماس با هریوا</h3><div class="sm"><div><span>ایمیل</span><b dir="ltr">'+e+'</b></div><div><span>واتساپ</span><b dir="ltr">+93 728 893 146</b></div></div><a class="btn g" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="https://wa.me/'+w+'" target="_blank" rel="noopener">گفتگو در واتساپ</a><div class="row"><a class="btn o" style="color:var(--ink);border-color:#cbd6dd;text-decoration:none" href="'+WA+'" target="_blank" rel="noopener">کانال واتساپ</a><a class="btn o" style="color:var(--ink);border-color:#cbd6dd;text-decoration:none" href="'+TG+'" target="_blank" rel="noopener">کانال تلگرام</a></div></div>')}
 sb.auth.onAuthStateChange((_e,s)=>{setTimeout(async()=>{me=s&&s.user||null;$('hb').classList.toggle('hide',!!me);setHead();
-if(me){const{data}=await sb.from('profiles').select('balance_afn').eq('id',me.id).single();$('bal').textContent=fa(data&&data.balance_afn)+' AFN'}else $('bal').textContent='–'},0)});
+if(me){await loadBal();applyRef();if(lsGet('hx_new')){lsDel('hx_new');setTimeout(offerInstall,900)}}else{BAL=0;$('bal').textContent='–'}},0)});
 settings();loadCoins();
 </script></body></html>
